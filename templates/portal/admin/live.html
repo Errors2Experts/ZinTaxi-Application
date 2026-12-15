@@ -1,0 +1,19 @@
+{% extends "app.html" %}
+{% load static %}
+{% block title %}Live Driver Location{% endblock %}
+{% block header %}{% include "partials/_head_root.html" with title="Live Driver Location" sub="Track drivers in real time" %}{% endblock %}
+{% block head %}{% include "partials/_leaflet_head.html" %}{% endblock %}
+{% block content %}
+<div class="stats s3"><div class="st"><div><span class="n" data-count="{{ n_active }}">{{ n_active }}</span><span class="l">Active</span></div></div><div class="st"><div><span class="n">{{ n_noloc }}</span><span class="l">Location Unavailable</span></div></div><div class="st"><div><span class="n">{{ n_off }}</span><span class="l">Offline</span></div></div></div>
+<div class="split">
+  <div class="card flush mapwrap map-full" style="height:420px"><div id="map"></div>
+    <div class="map-hud"><div class="hud"><span class="live-dot"></span><div><span class="big" id="hudCount">0</span><small>drivers on map</small></div></div>
+      <div class="hud legend"><span><i style="background:#FFC400"></i>Available</span><span><i style="background:#FF7A1A"></i>Busy</span><span><i style="background:#9AA3AF"></i>Offline</span></div>
+      <div class="hud hide" id="queueHud" style="background:#fff0e6;color:#b4500c"><span id="queueTxt"></span></div></div></div>
+  <div class="card flush" style="max-height:520px;overflow:auto"><div class="sec" style="padding:14px 16px 0"><h2>Drivers on Map</h2></div><div id="drvList"></div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+{% include "partials/_leaflet_js.html" %}
+<script src="{% static 'js/admin_live.js' %}"></script>
+{% endblock %}

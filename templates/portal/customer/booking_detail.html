@@ -1,0 +1,13 @@
+{% extends "app.html" %}
+{% load static %}
+{% block title %}{{ b.code }}{% endblock %}
+{% block heading %}Trip {{ b.code }}{% endblock %}
+{% block head %}{% include "partials/_leaflet_head.html" %}{% endblock %}
+{% block topextra %}<span class="badge b-{{ b.status }}" id="topStatus">{{ b.get_status_display }}</span>{% endblock %}
+{% block content %}
+{% include "portal/_track_body.html" with role="customer" %}
+{% endblock %}
+{% block scripts %}
+{% include "partials/_leaflet_js.html" %}
+<script src="{% static 'js/track.js' %}"></script>
+{% endblock %}

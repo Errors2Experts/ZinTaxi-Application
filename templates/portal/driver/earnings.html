@@ -1,0 +1,15 @@
+{% extends "app.html" %}
+{% block title %}Earnings & fees{% endblock %}
+{% block header %}{% include "partials/_head_root.html" with title="Earnings" sub="Your trips and platform fees" %}{% endblock %}
+{% block content %}
+<div class="stats"><div class="st"><div><span class="n">₹{{ gross|floatformat:"0" }}</span><span class="l">Total fares</span></div></div>
+  <div class="st"><div><span class="n">₹{{ net|floatformat:"0" }}</span><span class="l">Your earnings</span></div></div>
+  <div class="st"><div><span class="n" style="color:#b45309">₹{{ fees.due|floatformat:"-2" }}</span><span class="l">Platform fee due</span></div></div>
+  <div class="st"><div><span class="n">{{ site.platform_fee_percent|floatformat:"-2" }}%</span><span class="l">Fee per trip</span></div></div></div>
+{% if fees.due %}<div class="attn"><span class="ring"><svg class="i sm"><use href="#i-wallet"/></svg></span><b>Pay platform fee</b><span class="n">₹{{ fees.due|floatformat:"-2" }}</span><small>{% if site.platform_upi_id %}Pay to UPI <b>{{ site.platform_upi_id }}</b>{% else %}Pay the Admin directly{% endif %} and ask the Admin to mark it received.</small></div>{% endif %}
+<div class="sec"><h2>Completed trips</h2></div>
+<div class="cards">{% for b in page %}<div class="bk"><div class="bk-h"><div><b>{{ b.code }}</b><small>{{ b.completed_at|date:"d M, H:i" }}</small></div><div class="bk-t"><span class="badge {% if b.payment_status == 'paid' %}ok{% else %}warn{% endif %}">{% if b.payment_status == "paid" %}{{ b.get_payment_method_display }}{% else %}Payment pending{% endif %}</span></div></div>
+  <div class="kv"><span>Fare</span><b>₹{{ b.final_fare|floatformat:"-2" }}</b></div><div class="kv"><span>Platform fee ({{ b.platform_fee_percent|floatformat:"-1" }}%)</span><b>₹{{ b.platform_fee|floatformat:"-2" }} · {% if b.fee_status == "paid" %}paid{% else %}due{% endif %}</b></div><div class="kv"><span>You earn</span><b>₹{{ b.driver_earning|floatformat:"-2" }}</b></div></div>
+{% empty %}<div class="card empty">No completed trips yet.</div>{% endfor %}</div>
+{% include "partials/_pager.html" %}
+{% endblock %}

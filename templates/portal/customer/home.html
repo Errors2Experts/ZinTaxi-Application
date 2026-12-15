@@ -1,0 +1,26 @@
+{% extends "app.html" %}
+{% load static %}
+{% block title %}Home{% endblock %}
+{% block heading %}Hello, {{ request.user.display_name|default:"there" }} 👋{% endblock %}
+{% block content %}
+<div class="ch">
+  <section class="ch-hero">
+    <div class="ch-slides" id="chSlides">
+      <article class="ch-s on" style="--g:linear-gradient(120deg,#1d4ed8,#4f46e5)"><div><span class="kicker">Zip Taxi</span><h2>Your ride, <em>in minutes</em></h2><p>Nearest driver within 6&nbsp;km is assigned automatically.</p></div><svg class="ch-car"><use href="#car-yellow"/></svg></article>
+      <article class="ch-s" style="--g:linear-gradient(120deg,#0f766e,#0e7490)"><div><span class="kicker">Transparent</span><h2>Know the fare <em>before you go</em></h2><p>Waiting charges only with your approval.</p></div><svg class="ch-car"><use href="#car-white"/></svg></article>
+      <article class="ch-s" style="--g:linear-gradient(120deg,#b45309,#d97706)"><div><span class="kicker">Safe</span><h2>Live tracking, <em>verified drivers</em></h2><p>Every driver is approved by our admin first.</p></div><svg class="ch-car"><use href="#car-dark"/></svg></article>
+    </div><div class="ch-dots" id="chDots"></div>
+  </section>
+  <a class="ch-where" href="{% url 'portal:customer_book' %}"><span class="ch-ic">🔍</span><b>Where to?</b><span class="ch-now">🚖 Book now</span></a>
+  {% if active %}<a class="ch-active" href="{% url 'portal:customer_booking' active.pk %}"><span class="live-dot"></span><div><b>{{ active.get_status_display }}</b><small>{{ active.pickup_address|truncatechars:28 }} → {{ active.drop_address|truncatechars:28 }}</small></div><span>Track ›</span></a>{% endif %}
+  <div class="ch-tiles">
+    {% for v, l in trip_types %}<a href="{% url 'portal:customer_book' %}?type={{ v }}" class="ch-tile" style="--i:{{ forloop.counter0 }}"><svg><use href="#car-{% cycle 'yellow' 'blue' 'dark' 'white' %}"/></svg><b>{{ l }}</b><small>{% if v == "local" %}City rides{% elif v == "one_way" %}Drop only{% elif v == "round_trip" %}Return trip{% else %}Book now{% endif %}</small></a>{% endfor %}
+  </div>
+  <div class="ch-h"><h3>Recent trips</h3><a href="{% url 'portal:customer_bookings' %}">See all</a></div>
+  <div class="cards">{% for b in recent %}{% include "partials/_cust_card.html" %}{% empty %}<div class="empty"><div class="big">🚕</div>No trips yet - book your first ride!</div>{% endfor %}</div>
+</div>
+{% endblock %}
+{% block scripts %}{% include "partials/_cars.html" %}<script>
+(function(){var s=[].slice.call(document.querySelectorAll("#chSlides .ch-s")),d=document.getElementById("chDots"),i=0;s.forEach(function(_,k){var b=document.createElement("button");b.onclick=function(){go(k)};d.appendChild(b)});
+function go(n){s[i].classList.remove("on");d.children[i].classList.remove("on");i=(n+s.length)%s.length;s[i].classList.add("on");d.children[i].classList.add("on")}go(0);setInterval(function(){go(i+1)},4500);})();
+</script>{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "app.html" %}
+{% block title %}Blocked IDs{% endblock %}
+{% block heading %}Wrong-vehicle attendance &amp; blocked IDs{% endblock %}
+{% block content %}
+<div class="card flush"><div style="padding:16px 20px 0"><h2>⛔ Blocked drivers</h2></div><div class="tscroll"><table class="t"><thead><tr><th>Driver</th><th>Vehicle</th><th>Blocked at</th><th>Reason</th><th></th></tr></thead><tbody>
+{% for d in blocked %}<tr><td><b>{{ d.user.display_name }}</b><br><span class="muted small">{{ d.user.phone }}</span></td><td>{{ d.vehicle|default:"-" }}</td><td>{{ d.blocked_at|date:"d M Y H:i" }}</td><td class="small">{{ d.blocked_reason }}</td>
+<td><form method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ d.pk }}"><button class="btn sm green">Unblock</button></form></td></tr>{% empty %}<tr><td colspan="5" class="empty">No blocked drivers.</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="card flush"><div style="padding:16px 20px 0"><h2>⏳ Countdown running (auto-block pending)</h2></div><div class="tscroll"><table class="t"><thead><tr><th>Driver</th><th>Used vehicle</th><th>Trip</th><th>Occurred</th><th>Blocks on</th><th>Days left</th></tr></thead><tbody>
+{% for e in pending %}<tr><td>{{ e.driver.user.display_name }}</td><td>{{ e.vehicle_used }}</td><td>{{ e.booking.code|default:"-" }}</td><td>{{ e.occurred_at|date:"d M Y" }}</td><td>{{ e.block_at|date:"d M Y" }}</td><td><span class="badge warn">{{ e.days_left }}</span></td></tr>{% empty %}<tr><td colspan="6" class="empty">No countdowns running.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

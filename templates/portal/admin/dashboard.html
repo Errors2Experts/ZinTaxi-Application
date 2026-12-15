@@ -1,0 +1,27 @@
+{% extends "app.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block header %}{% include "partials/_head_root.html" with title="Dashboard" sub="Overview of today's operations" %}{% endblock %}
+{% block content %}
+<div class="stats">
+  <a class="st" href="{% url 'portal:admin_bookings' %}"><div><span class="n" data-count="{{ stats.today }}">{{ stats.today }}</span><span class="l">Bookings Today</span></div><span class="ico blue" style="background:#eff6ff;color:#1d4ed8"><svg class="i"><use href="#i-cal"/></svg></span></a>
+  <a class="st" href="{% url 'portal:admin_drivers' %}"><div><span class="n" data-count="{{ stats.available }}">{{ stats.available }}</span><span class="l">Active Drivers</span></div><span class="ico" style="background:#ecfdf5;color:#15803d"><svg class="i"><use href="#i-usercheck"/></svg></span></a>
+  <a class="st" href="{% url 'portal:admin_bookings' %}?status=queue"><div><span class="n" data-count="{{ stats.queue }}">{{ stats.queue }}</span><span class="l">Pending Bookings</span></div><span class="ico" style="background:#fffbeb;color:#b45309"><svg class="i"><use href="#i-clock"/></svg></span></a>
+  <a class="st" href="{% url 'portal:admin_documents' %}"><div><span class="n" data-count="{{ stats.docs }}">{{ stats.docs }}</span><span class="l">Driver Documents Review</span></div><span class="ico" style="background:#eef2ff;color:#4f46e5"><svg class="i"><use href="#i-file"/></svg></span></a>
+</div>
+<div class="live-hero">{% include "partials/_taxi_scene.html" %}
+  <div class="tx"><span class="live-pill"><i></i>Live Operations</span><div class="big" data-count="{{ stats.active }}" data-pad="2">{{ stats.active }}</div><div class="sub">Active Trips in Progress</div>
+  <a class="btn" href="{% url 'portal:admin_live' %}">View Live Map <svg class="i sm"><use href="#i-right"/></svg></a></div></div>
+<div class="sec"><h2>Booking Requests</h2><a class="link" href="{% url 'portal:admin_bookings' %}">View all</a></div>
+{% for b in queue_list %}{% include "partials/_bk_card.html" %}{% empty %}<div class="card empty">No pending requests 🎉</div>{% endfor %}
+{% if stats.apps %}<a class="attn" href="{% url 'portal:admin_applications' %}"><span class="ring"><svg class="i sm"><use href="#i-usercheck"/></svg></span><b>New driver applications</b><span class="n">{{ stats.apps }}</span><small>Approve drivers so they can receive rides</small><span class="go"><svg class="i sm"><use href="#i-right"/></svg></span></a>{% endif %}
+{% if stats.docs %}<a class="attn" href="{% url 'portal:admin_documents' %}"><span class="ring"><svg class="i sm"><use href="#i-alert"/></svg></span><b>Attention Needed</b><span class="n">{{ stats.docs }}</span><small>Driver Documents Pending Verification</small><span class="go"><svg class="i sm"><use href="#i-right"/></svg></span></a>{% endif %}
+<div class="sec" style="margin-top:18px"><h2>Quick Actions</h2></div>
+<div class="card"><div class="qa">
+  <a href="{% url 'portal:admin_bookings' %}"><svg class="i"><use href="#i-history"/></svg>Booking History</a>
+  <a href="{% url 'portal:admin_reports' %}"><svg class="i"><use href="#i-chart"/></svg>Reports</a>
+  <a href="{% url 'portal:admin_config' %}"><svg class="i"><use href="#i-sliders"/></svg>Fare Rules</a>
+  <a href="{% url 'portal:admin_drivers' %}"><svg class="i"><use href="#i-users"/></svg>Drivers</a>
+  <a href="{% url 'portal:admin_fees' %}"><svg class="i"><use href="#i-wallet"/></svg>Fees ₹{{ stats.fees_due|floatformat:"0" }}</a></div></div>
+<div class="card"><div class="sec"><h2>Revenue · 7 days</h2></div>
+  {% for r in rev_days %}<div class="kv"><span>{{ r.label }}</span><b>₹{{ r.value|floatformat:"0" }}</b></div><div class="bar"><i data-w="{{ r.pct }}"></i></div>{% endfor %}</div>
+{% endblock %}

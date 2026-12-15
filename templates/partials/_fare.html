@@ -1,0 +1,5 @@
+{# expects `fare` dict (items, total) #}
+<table class="fare-t">
+  {% for i in fare.items %}<tr class="{% if i.amount < 0 %}neg{% endif %}"><td>{{ i.label }}{% if i.detail %}<span class="d">{{ i.detail }}</span>{% endif %}</td><td>{% if i.amount < 0 %}-{% endif %}₹{{ i.amount|floatformat:"-2" }}</td></tr>{% endfor %}
+  <tr class="total"><td>Total</td><td>₹{{ fare.total|floatformat:"-2" }}</td></tr>
+</table>

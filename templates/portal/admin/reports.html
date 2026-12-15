@@ -1,0 +1,34 @@
+{% extends "app.html" %}
+{% block title %}Reports{% endblock %}
+{% block heading %}Reports &amp; analytics{% endblock %}
+{% block content %}
+<div class="row wrap" style="margin-bottom:14px">{% for k,l in reports %}<a href="?r={{ k }}&from={{ d_from }}&to={{ d_to }}" class="btn sm {% if r == k %}dark{% else %}ghost{% endif %}">{{ l }}</a>{% endfor %}</div>
+<form class="filters" method="get"><input type="hidden" name="r" value="{{ r }}"><div class="field"><label>From</label><input class="input" type="date" name="from" value="{{ d_from }}"></div><div class="field"><label>To</label><input class="input" type="date" name="to" value="{{ d_to }}"></div><button class="btn">Apply</button></form>
+
+{% if r == "bookings" %}
+<div class="grid g4" style="margin-bottom:20px"><div class="card stat" style="margin:0"><span class="n">{{ total }}</span><span class="l">Bookings in period</span></div>
+{% for l,n,k in by_status|slice:":3" %}<div class="card stat" style="margin:0"><span class="n">{{ n }}</span><span class="l">{{ l }}</span></div>{% endfor %}</div>
+<div class="grid g2"><div class="card"><h2>Per day</h2><div class="bars">{% for d in per_day %}<div class="b"><span>{{ d.d }}</span><i data-w="{{ d.pct }}"></i><b class="right">{{ d.n }}</b></div>{% empty %}<p class="muted">No data.</p>{% endfor %}</div></div>
+<div class="card"><h2>By status / type</h2>{% for l,n,k in by_status %}<div class="row" style="padding:4px 0"><span class="badge b-{{ k }}">{{ l }}</span><span class="grow"></span><b>{{ n }}</b></div>{% endfor %}<hr style="border:0;border-top:1px solid var(--line)">{% for l,n in by_type %}<div class="row" style="padding:4px 0">{{ l }}<span class="grow"></span><b>{{ n }}</b></div>{% endfor %}</div>
+<div class="card"><h2>Top drivers</h2>{% for r in by_driver %}<div class="row" style="padding:4px 0">{{ r.driver__user__first_name }}<span class="grow"></span><b>{{ r.n }}</b></div>{% empty %}<p class="muted">-</p>{% endfor %}</div>
+<div class="card"><h2>Top customers</h2>{% for r in by_customer %}<div class="row" style="padding:4px 0">{{ r.customer__first_name }}<span class="grow"></span><b>{{ r.n }}</b></div>{% empty %}<p class="muted">-</p>{% endfor %}</div></div>
+
+{% elif r == "revenue" %}
+<div class="grid g3" style="margin-bottom:20px"><div class="card stat" style="margin:0"><span class="n">₹{{ total|floatformat:0 }}</span><span class="l">Fares billed</span></div><div class="card stat" style="margin:0"><span class="n">{{ trips }}</span><span class="l">Completed trips</span></div><div class="card stat" style="margin:0"><span class="n">₹{{ avg|floatformat:0 }}</span><span class="l">Average fare</span></div></div>
+<div class="card"><h2>Breakdown by component</h2><table class="fare-t">{% for l,a in lines %}<tr class="{% if a < 0 %}neg{% endif %}"><td>{{ l }}</td><td>₹{{ a|floatformat:2 }}</td></tr>{% empty %}<tr><td class="muted">No completed trips in this period.</td></tr>{% endfor %}</table></div>
+
+{% elif r == "utilisation" %}
+<div class="card flush tscroll"><table class="t"><thead><tr><th>Driver</th><th>Vehicle</th><th>Trips</th><th>Distance</th><th>Waiting</th><th>Fares</th><th>Status now</th></tr></thead><tbody>{% for x in rows %}<tr><td><b>{{ x.d.user.display_name }}</b></td><td>{{ x.d.vehicle|default:"-" }}</td><td>{{ x.trips }}</td><td>{{ x.km|floatformat:1 }} km</td><td>{{ x.waiting|floatformat:0 }} min</td><td>₹{{ x.fare|floatformat:0 }}</td><td><span class="badge b-{{ x.d.status }}">{{ x.d.get_status_display }}</span></td></tr>{% endfor %}</tbody></table></div>
+<p class="muted small">Availability history is not retained in this version; current status is shown.</p>
+
+{% elif r == "documents" %}
+<div class="grid g3" style="margin-bottom:20px"><div class="card stat" style="margin:0"><span class="n">{{ counts.verified }}</span><span class="l">Verified</span></div><div class="card stat hot" style="margin:0"><span class="n">{{ counts.pending }}</span><span class="l">Pending</span></div><div class="card stat" style="margin:0"><span class="n">{{ counts.rejected }}</span><span class="l">Rejected</span></div></div>
+<div class="card flush tscroll"><div style="padding:16px 20px 0"><h2>Licences expiring within 180 days</h2></div><table class="t"><thead><tr><th>Driver</th><th>Licence</th><th>Expiry</th><th>Days left</th></tr></thead><tbody>{% for d in expiring %}<tr><td>{{ d.user.display_name }}</td><td>{{ d.license_number }}</td><td>{{ d.license_expiry|date:"d M Y" }}</td><td>{{ d.license_days_left }}</td></tr>{% empty %}<tr><td colspan="4" class="empty">None.</td></tr>{% endfor %}</tbody></table></div>
+
+{% elif r == "location" %}
+<div class="grid g3" style="margin-bottom:20px"><div class="card stat" style="margin:0"><span class="n">{{ inside|length }}</span><span class="l">Inside the City now</span></div><div class="card stat hot" style="margin:0"><span class="n">{{ outside|length }}</span><span class="l">Outside the City now</span></div><div class="card stat" style="margin:0"><span class="n">{{ unknown|length }}</span><span class="l">Unknown (no GPS)</span></div></div>
+<div class="grid g2"><div class="card"><h2>Currently outside</h2>{% for d in outside %}<div class="row" style="padding:4px 0">{{ d.user.display_name }}<span class="grow"></span><span class="badge outside">Outside</span></div>{% empty %}<p class="muted">All located drivers are inside the city.</p>{% endfor %}</div>
+<div class="card flush tscroll"><div style="padding:16px 20px 0"><h2>Location samples in period</h2></div><table class="t"><thead><tr><th>Driver</th><th>Samples</th><th>Inside</th><th>Outside</th></tr></thead><tbody>{% for h in history %}<tr><td>{{ h.driver__user__first_name }}</td><td>{{ h.total }}</td><td>{{ h.inside }}</td><td>{{ h.outside }}</td></tr>{% empty %}<tr><td colspan="4" class="empty">No samples (recorded during active trips).</td></tr>{% endfor %}</tbody></table></div></div>
+{% endif %}
+<script>requestAnimationFrame(function(){document.querySelectorAll('.bars i').forEach(function(i){i.style.width=i.dataset.w+'%';});});</script>
+{% endblock %}

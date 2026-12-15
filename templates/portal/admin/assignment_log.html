@@ -1,0 +1,9 @@
+{% extends "app.html" %}
+{% block title %}Assignment log{% endblock %}
+{% block heading %}Automatic assignment log{% endblock %}
+{% block content %}
+<form class="filters" method="get"><div class="field"><label>Outcome</label><select class="input select" name="outcome" onchange="this.form.submit()"><option value="">All</option>{% for v,l in outcomes %}<option value="{{ v }}" {% if g.outcome == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div></form>
+<div class="card flush tscroll"><table class="t"><thead><tr><th>Time</th><th>Booking</th><th>Outcome</th><th>Driver</th><th>Distance</th><th>Note</th></tr></thead><tbody>
+{% for a in page %}<tr><td>{{ a.at|date:"d M H:i:s" }}</td><td><a href="{% url 'portal:admin_booking' a.booking_id %}"><b>{{ a.booking.code }}</b></a></td><td><span class="badge {% if a.outcome == 'auto' or a.outcome == 'manual' %}ok{% elif a.outcome == 'no_driver' %}warn{% else %}bad{% endif %}">{{ a.get_outcome_display }}</span></td><td>{{ a.driver.user.display_name|default:"-" }}</td><td>{% if a.distance_km %}{{ a.distance_km }} km{% else %}-{% endif %}</td><td class="muted small">{{ a.note }}</td></tr>
+{% empty %}<tr><td colspan="6" class="empty">Nothing logged yet.</td></tr>{% endfor %}</tbody></table>{% include "partials/_pager.html" %}</div>
+{% endblock %}

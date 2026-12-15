@@ -1,0 +1,4 @@
+{% extends "app.html" %}
+{% block title %}Vehicle{% endblock %}
+{% block heading %}{% if inst %}Edit vehicle{% else %}Add vehicle{% endif %}{% endblock %}
+{% block content %}<div class="card" style="max-width:520px"><form method="post">{% csrf_token %}{% include "partials/_form.html" %}<button class="btn">Save vehicle</button> <a class="btn ghost" href="{% url 'portal:admin_vehicles' %}">Cancel</a></form></div>{% endblock %}

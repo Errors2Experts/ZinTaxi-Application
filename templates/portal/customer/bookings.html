@@ -1,0 +1,14 @@
+{% extends "app.html" %}
+{% block title %}My bookings{% endblock %}
+{% block heading %}My bookings{% endblock %}
+{% block topextra %}<a class="btn" href="{% url 'portal:customer_book' %}">🚖 New booking</a>{% endblock %}
+{% block content %}
+<div class="seg" style="margin-bottom:16px">
+  <a href="?" class="btn sm {% if not status %}dark{% else %}ghost{% endif %}">All</a>
+  <a href="?status=open" class="btn sm {% if status == 'open' %}dark{% else %}ghost{% endif %}">Active</a>
+  <a href="?status=completed" class="btn sm {% if status == 'completed' %}dark{% else %}ghost{% endif %}">Completed</a>
+  <a href="?status=cancelled" class="btn sm {% if status == 'cancelled' %}dark{% else %}ghost{% endif %}">Cancelled</a>
+</div>
+{% if page.object_list %}<div class="cards">{% for b in page %}{% include "partials/_cust_card.html" %}{% endfor %}</div>{% include "partials/_pager.html" %}
+{% else %}<div class="empty"><div class="big">🚕</div>No bookings yet. <a href="{% url 'portal:customer_book' %}"><b>Book your first ride</b></a></div>{% endif %}
+{% endblock %}

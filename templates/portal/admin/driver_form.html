@@ -1,0 +1,4 @@
+{% extends "app.html" %}
+{% block title %}Driver{% endblock %}
+{% block heading %}{% if inst %}Edit driver{% else %}Add driver{% endif %}{% endblock %}
+{% block content %}<div class="card" style="max-width:640px"><form method="post" enctype="multipart/form-data">{% csrf_token %}{% include "partials/_form.html" %}<button class="btn">Save driver</button> <a class="btn ghost" href="{% url 'portal:admin_drivers' %}">Cancel</a></form></div>{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Create account{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/landing.css' %}">{% endblock %}
+{% block body %}
+<div class="auth">
+  <div class="art">
+    {% include "partials/_scene.html" with compact=True %}
+    <div class="art-text"><h2>Ride in seconds 🚕</h2><p>Pick a place, see the fare up front and watch your taxi arrive on the map.</p></div>
+  </div>
+  <div class="form"><div class="box">
+    <h1>Create your account</h1>
+    <form method="post">{% csrf_token %}{% include "partials/_form.html" %}<button class="btn lg block">Register</button></form>
+    <p class="center muted">Already registered? <a href="{% url 'accounts:login' %}"><b>Log in</b></a></p>
+  </div></div>
+</div>
+{% endblock %}

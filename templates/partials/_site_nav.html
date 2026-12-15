@@ -1,0 +1,13 @@
+<div class="s-top"><div class="wrap"><span>📞 {{ SITE.support_phone|default:"+91 93633 42646" }}</span><span class="hide-s">✉ errors2experts.official@gmail.com</span><span class="grow"></span><span>Open 24 × 7 · Dindigul</span></div></div>
+<header class="s-nav" id="sNav"><div class="wrap">
+  <a class="s-brand" href="{% url 'portal:landing' %}">{% include "partials/_logo_pin.html" %}<b>{{ SITE.company_name }}</b></a>
+  <nav class="s-links" id="sLinks">
+    <a href="{% url 'portal:landing' %}#home">Home</a><a href="{% url 'portal:landing' %}#about">About us</a><a href="{% url 'portal:landing' %}#services">Services</a><a href="{% url 'portal:landing' %}#fleet">Fleet</a><a href="{% url 'portal:landing' %}#how">How it works</a><a href="{% url 'portal:landing' %}#contact">Contact</a>
+    <a href="{% url 'portal:driver_apply' %}" class="drv">Drive with us</a>
+  </nav>
+  <div class="s-cta">
+    {% if user.is_authenticated %}<a class="s-btn" href="{% url 'portal:home' %}">My portal</a>
+    {% else %}<a class="s-btn ghost" href="{% url 'accounts:login' %}?as=customer">Log in</a><a class="s-btn" href="{% url 'accounts:register' %}">Book a ride</a>{% endif %}
+    <button class="s-burger" id="sBurger" aria-label="Menu"><i></i><i></i><i></i></button>
+  </div>
+</div></header>

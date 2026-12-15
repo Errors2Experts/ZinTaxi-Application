@@ -1,0 +1,15 @@
+{% extends "app.html" %}
+{% block title %}Documents{% endblock %}
+{% block header %}{% include "partials/_head_root.html" with title="Driver Documents" sub="Verify uploaded documents" %}{% endblock %}
+{% block content %}
+<div class="stats"><div class="st"><div><span class="n" data-count="{{ n_drivers }}">{{ n_drivers }}</span><span class="l">Total Drivers</span></div><span class="ico" style="background:#eff6ff;color:#1d4ed8"><svg class="i"><use href="#i-users"/></svg></span></div>
+  <div class="st pulse"><div><span class="n" data-count="{{ n_pending }}" data-pad="2">{{ n_pending }}</span><span class="l">Pending Review</span></div><span class="ico" style="background:#fffbeb;color:#b45309"><svg class="i"><use href="#i-clock"/></svg></span></div></div>
+<div class="tabs"><a class="pill {% if status == 'pending' %}on{% endif %}" href="?status=pending">Pending</a><a class="pill {% if status == 'verified' %}on{% endif %}" href="?status=verified">Verified</a><a class="pill {% if status == 'all' %}on{% endif %}" href="?status=all">All</a></div>
+<div class="cards">{% for d in docs %}
+<div class="bk"><div class="bk-h"><div><b>{{ d.driver.user.display_name }}</b><small>{{ d.get_doc_type_display }}</small></div><div class="bk-t"><span class="badge b-{{ d.status }}">{{ d.get_status_display }}</span><small>{{ d.uploaded_at|date:"d M" }}</small></div></div>
+  <div class="kv"><span>OCR number</span><b>{{ d.doc_number|default:"Not detected" }}</b></div><div class="kv"><span>Expiry</span><b>{{ d.expiry_date|date:"d M Y"|default:"-" }}</b></div>
+  <div class="bk-f"><a class="btn" style="flex:1" href="{% url 'portal:admin_document_review' d.pk %}">{% if d.status == "pending" %}Review Document{% else %}View Document{% endif %}</a></div></div>
+{% empty %}<div class="card empty">Nothing to verify 🎉</div>{% endfor %}</div>
+<div class="sec" style="margin-top:20px"><h2>Licences expiring in {{ days }} days</h2></div>
+<div class="cards">{% for d in expiring %}<div class="dv"><span class="av">{{ d.user.initials }}</span><span class="grow"><b>{{ d.user.display_name }}</b><small>{{ d.license_number|default:"-" }} • {{ d.license_expiry|date:"d M Y" }}</small></span><span class="badge {% if d.license_days_left < 0 %}bad{% else %}warn{% endif %}">{% if d.license_days_left < 0 %}Expired{% else %}{{ d.license_days_left }} days{% endif %}</span></div>{% empty %}<div class="card empty">No licences expiring soon.</div>{% endfor %}</div>
+{% endblock %}

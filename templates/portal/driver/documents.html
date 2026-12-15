@@ -1,0 +1,14 @@
+{% extends "app.html" %}
+{% block title %}Documents{% endblock %}
+{% block heading %}My documents{% endblock %}
+{% block content %}
+<div class="split" style="grid-template-columns:minmax(0,1fr) 380px">
+<div class="card flush tscroll"><table class="t"><thead><tr><th>Document</th><th>Number</th><th>Expiry</th><th>Status</th><th>Uploaded</th></tr></thead><tbody>
+{% for d in docs %}<tr><td><a href="{{ d.file.url }}" target="_blank"><b>{{ d.get_doc_type_display }}</b></a></td><td>{{ d.doc_number|default:"-" }}</td><td>{{ d.expiry_date|date:"d M Y"|default:"-" }}</td>
+<td><span class="badge b-{{ d.status }}">{{ d.get_status_display }}</span>{% if d.remarks and d.status == "rejected" %}<br><span class="small" style="color:var(--bad)">{{ d.remarks }}</span>{% endif %}</td><td class="muted small">{{ d.uploaded_at|date:"d M Y" }}</td></tr>
+{% empty %}<tr><td colspan="5" class="empty">No documents uploaded yet.</td></tr>{% endfor %}</tbody></table></div>
+<div class="card"><h2>📤 Upload a document</h2>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{% include "partials/_form.html" %}<button class="btn block">Upload</button></form>
+<p class="muted small" style="margin-top:12px">We read your licence number and expiry date automatically (OCR) to save typing. The Admin always checks and confirms the details. Clear, well-lit photos work best.</p></div>
+</div>
+{% endblock %}

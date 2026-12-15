@@ -1,0 +1,37 @@
+{% extends "app.html" %}
+{% load static %}
+{% block title %}Driver dashboard{% endblock %}
+{% block header %}{% include "partials/_head_root.html" with title="Dashboard" sub="Welcome back" %}{% endblock %}
+{% block head %}{% include "partials/_leaflet_head.html" %}{% endblock %}
+{% block topextra %}<a class="btn sm ghost hide-m" href="{% url 'portal:fuel' %}" target="_blank" rel="noopener">⛽ Fuel prices</a>{% endblock %}
+{% block content %}
+{% if expiry_left is not None and expiry_left <= 30 %}<div class="flash warning">⚠️ Your driving licence {% if expiry_left < 0 %}has <b>expired</b>{% else %}expires in <b>{{ expiry_left }} days</b>{% endif %} ({{ p.license_expiry|date:"d M Y" }}). Please upload the renewed licence under Documents.</div>{% endif %}
+<div id="driverRoot" data-vehicle="{{ p.vehicle_id|default:'' }}" data-lat="{{ p.last_lat|default:'' }}" data-lng="{{ p.last_lng|default:'' }}" data-status="{{ p.status }}">
+<div class="card">
+  <div class="row wrap">
+    <div><div class="muted small">Your status</div>
+      <div class="avail" id="statusSeg"><span class="thumb"></span><button data-s="available">Available</button><button data-s="busy">Busy</button><button data-s="offline">Offline</button></div></div>
+    <div class="grow"></div>
+    <div style="min-width:220px"><div class="muted small">Vehicle in use today</div>
+      <select id="vehSel" class="input select"><option value="">{{ p.vehicle|default:"(none)" }} - my vehicle</option>{% for v in vehicles %}{% if v.id != p.vehicle_id %}<option value="{{ v.id }}" {% if p.current_vehicle_id == v.id %}selected{% endif %}>{{ v.registration_number }}</option>{% endif %}{% endfor %}</select></div>
+    <div><div class="muted small">GPS</div>
+      <div class="seg" id="gpsSeg"><button data-g="real" class="on">📡 My GPS</button><button data-g="sim">🎮 Demo GPS</button></div></div>
+  </div>
+  <p class="small" id="vehWarn" style="color:var(--warn);margin:10px 0 0" class="hide"></p>
+  <p class="muted small" style="margin:10px 0 0"><span class="live-dot off" id="gpsDot"></span> <span id="gpsTxt">GPS idle</span></p>
+</div>
+<div>
+  <div class="card flush mapwrap" style="height:300px;margin-bottom:12px"><div id="map"></div>
+    <div class="map-hud"><div class="hud hide" id="cityChip"></div></div></div>
+  <div>
+    <div id="current"><div class="card empty"><div class="big">🚕</div>Loading…</div></div>
+    <div class="card"><h2>Recent trips</h2><div id="recent" class="muted small">No completed trips yet.</div></div>
+  </div>
+</div>
+</div>
+{% endblock %}
+{% block scripts %}
+{% include "partials/_leaflet_js.html" %}
+<script src="{% static 'js/qr_modal.js' %}"></script>
+<script src="{% static 'js/driver.js' %}"></script>
+{% endblock %}

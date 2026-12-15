@@ -1,0 +1,13 @@
+{% extends "app.html" %}
+{% block title %}Bookings{% endblock %}
+{% block header %}{% include "partials/_head_root.html" with title="Bookings" sub="Manage all booking requests" %}{% endblock %}
+{% block content %}
+<div class="search"><svg class="i"><use href="#i-search"/></svg><input data-search-in="#bkList" placeholder="Search by name, code or place" value="{{ g.q }}"></div>
+<div class="tabs" data-filter-for="#bkList">
+  <button class="pill on" data-f="all">All <span class="c">{{ page.paginator.count }}</span></button>
+  <button class="pill" data-f="requested">Pending</button><button class="pill" data-f="assigned">Assigned</button>
+  <button class="pill" data-f="started">Ongoing</button><button class="pill" data-f="completed">Completed</button><button class="pill" data-f="cancelled">Cancelled</button></div>
+<div id="bkList">{% for b in page %}{% include "partials/_bk_card.html" %}{% empty %}<div class="card empty">No bookings yet.</div>{% endfor %}</div>
+{% include "partials/_pager.html" %}
+<a class="btn" href="{% url 'portal:admin_booking_new' %}"><svg class="i sm"><use href="#i-plus"/></svg> New booking</a>
+{% endblock %}

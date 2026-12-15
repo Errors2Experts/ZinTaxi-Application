@@ -1,0 +1,2 @@
+<a class="m-ic" id="bell" href="{% url 'portal:notifications' %}" aria-label="Notifications"><svg class="i"><use href="#i-bell"/></svg>{% if unread_count %}<span class="dot" id="bellDot">{{ unread_count }}</span>{% else %}<span class="dot hide" id="bellDot">0</span>{% endif %}</a>
+<a class="m-av" href="{% url 'portal:profile' %}" aria-label="Profile">{% if request.user.photo %}<img src="{{ request.user.photo.url }}" alt="">{% else %}{{ request.user.initials }}{% endif %}</a>

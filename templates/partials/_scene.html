@@ -1,0 +1,70 @@
+{# Animated night-city taxi scene (pure SVG + CSS). Use with compact=True on auth pages. #}
+<div class="scene {% if compact %}compact{% endif %}" aria-hidden="true">
+<svg viewBox="0 0 900 460" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0f1a"/><stop offset=".65" stop-color="#1c2740"/><stop offset="1" stop-color="#2d3a5a"/></linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232833"/><stop offset="1" stop-color="#14171c"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff6bf" stop-opacity=".85"/><stop offset="1" stop-color="#fff6bf" stop-opacity="0"/></linearGradient>
+    <pattern id="win" width="14" height="18" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="7" height="9" rx="1" fill="#ffd45a" opacity=".55"/></pattern>
+    <pattern id="win2" width="14" height="18" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="7" height="9" rx="1" fill="#8fb4ff" opacity=".35"/></pattern>
+    <radialGradient id="moon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe6"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="900" height="460" fill="url(#sky)"/>
+  <circle cx="740" cy="90" r="70" fill="url(#moon)" opacity=".5"/><circle cx="740" cy="90" r="26" fill="#fffbe6"/>
+  <g class="stars" fill="#fff">
+    <circle cx="80" cy="50" r="1.5"/><circle cx="210" cy="90" r="1.2"/><circle cx="330" cy="40" r="1.6"/><circle cx="450" cy="100" r="1.2"/><circle cx="560" cy="48" r="1.5"/><circle cx="640" cy="130" r="1.1"/><circle cx="840" cy="40" r="1.4"/><circle cx="150" cy="140" r="1.1"/>
+  </g>
+  <!-- far skyline (slow parallax) -->
+  <g class="par par-far"><g id="sk1">
+    <rect x="0" y="230" width="70" height="170" fill="#16203a"/><rect x="0" y="230" width="70" height="170" fill="url(#win2)"/>
+    <rect x="80" y="200" width="60" height="200" fill="#1a2644"/><rect x="80" y="200" width="60" height="200" fill="url(#win2)"/>
+    <rect x="150" y="250" width="90" height="150" fill="#16203a"/><rect x="150" y="250" width="90" height="150" fill="url(#win2)"/>
+    <rect x="250" y="180" width="54" height="220" fill="#1a2644"/><rect x="250" y="180" width="54" height="220" fill="url(#win2)"/>
+    <rect x="316" y="240" width="100" height="160" fill="#16203a"/><rect x="316" y="240" width="100" height="160" fill="url(#win2)"/>
+    <rect x="428" y="210" width="64" height="190" fill="#1a2644"/><rect x="428" y="210" width="64" height="190" fill="url(#win2)"/>
+    <rect x="504" y="260" width="84" height="140" fill="#16203a"/><rect x="504" y="260" width="84" height="140" fill="url(#win2)"/>
+    <rect x="600" y="190" width="58" height="210" fill="#1a2644"/><rect x="600" y="190" width="58" height="210" fill="url(#win2)"/>
+    <rect x="670" y="245" width="110" height="155" fill="#16203a"/><rect x="670" y="245" width="110" height="155" fill="url(#win2)"/>
+    <rect x="792" y="215" width="108" height="185" fill="#1a2644"/><rect x="792" y="215" width="108" height="185" fill="url(#win2)"/>
+  </g><use href="#sk1" x="900"/></g>
+  <!-- near buildings -->
+  <g class="par par-near"><g id="sk2">
+    <rect x="20" y="270" width="110" height="130" fill="#0f1526"/><rect x="20" y="270" width="110" height="130" fill="url(#win)"/>
+    <rect x="170" y="240" width="80" height="160" fill="#0d1322"/><rect x="170" y="240" width="80" height="160" fill="url(#win)"/>
+    <rect x="300" y="285" width="130" height="115" fill="#0f1526"/><rect x="300" y="285" width="130" height="115" fill="url(#win)"/>
+    <rect x="480" y="255" width="90" height="145" fill="#0d1322"/><rect x="480" y="255" width="90" height="145" fill="url(#win)"/>
+    <rect x="620" y="290" width="120" height="110" fill="#0f1526"/><rect x="620" y="290" width="120" height="110" fill="url(#win)"/>
+    <rect x="780" y="250" width="90" height="150" fill="#0d1322"/><rect x="780" y="250" width="90" height="150" fill="url(#win)"/>
+    <g class="lamps"><rect x="150" y="320" width="3" height="80" fill="#2b3550"/><circle cx="151.5" cy="318" r="5" fill="#ffd45a"/><rect x="450" y="320" width="3" height="80" fill="#2b3550"/><circle cx="451.5" cy="318" r="5" fill="#ffd45a"/><rect x="760" y="320" width="3" height="80" fill="#2b3550"/><circle cx="761.5" cy="318" r="5" fill="#ffd45a"/></g>
+  </g><use href="#sk2" x="900"/></g>
+  <!-- route arc with a tiny car travelling pickup -> drop -->
+  <g class="route-art">
+    <path id="arc" d="M150 150 C 300 40, 600 40, 750 150" fill="none" stroke="#FFC400" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 14"/>
+    <g class="pin pin-a" transform="translate(150 150)"><circle r="16" fill="#1fa971" opacity=".3" class="ping"/><path d="M0 0 C -14 -16 -14 -34 0 -34 C 14 -34 14 -16 0 0Z" fill="#1fa971" stroke="#fff" stroke-width="2.5"/><circle cy="-23" r="4.5" fill="#fff"/></g>
+    <g class="pin pin-b" transform="translate(750 150)"><circle r="16" fill="#e5484d" opacity=".3" class="ping"/><path d="M0 0 C -14 -16 -14 -34 0 -34 C 14 -34 14 -16 0 0Z" fill="#e5484d" stroke="#fff" stroke-width="2.5"/><circle cy="-23" r="4.5" fill="#fff"/></g>
+    <g class="mini"><rect x="-9" y="-5" width="18" height="10" rx="4" fill="#FFC400" stroke="#14171c" stroke-width="1.5"/><rect x="-4" y="-2.5" width="8" height="5" rx="1.5" fill="#26364a"/></g>
+  </g>
+  <!-- road -->
+  <rect x="0" y="392" width="900" height="68" fill="url(#road)"/><rect x="0" y="392" width="900" height="3" fill="#3a4257"/>
+  <g class="lane"><g id="ln"><rect x="0" y="428" width="46" height="5" rx="2" fill="#ffd45a"/><rect x="92" y="428" width="46" height="5" rx="2" fill="#ffd45a"/><rect x="184" y="428" width="46" height="5" rx="2" fill="#ffd45a"/><rect x="276" y="428" width="46" height="5" rx="2" fill="#ffd45a"/><rect x="368" y="428" width="46" height="5" rx="2" fill="#ffd45a"/><rect x="460" y="428" width="46" height="5" rx="2" fill="#ffd45a"/><rect x="552" y="428" width="46" height="5" rx="2" fill="#ffd45a"/><rect x="644" y="428" width="46" height="5" rx="2" fill="#ffd45a"/><rect x="736" y="428" width="46" height="5" rx="2" fill="#ffd45a"/><rect x="828" y="428" width="46" height="5" rx="2" fill="#ffd45a"/></g><use href="#ln" x="920"/></g>
+  <!-- passing traffic -->
+  <g class="traffic t1"><rect x="0" y="404" width="64" height="22" rx="9" fill="#5b6b8c"/><rect x="14" y="398" width="34" height="12" rx="5" fill="#46557a"/><circle cx="14" cy="428" r="6" fill="#0b0d12"/><circle cx="50" cy="428" r="6" fill="#0b0d12"/><rect x="58" y="410" width="8" height="4" rx="2" fill="#fff6bf"/></g>
+  <g class="traffic t2"><rect x="0" y="404" width="74" height="22" rx="9" fill="#8a3b44"/><rect x="16" y="397" width="40" height="13" rx="5" fill="#6d2d35"/><circle cx="16" cy="428" r="6" fill="#0b0d12"/><circle cx="58" cy="428" r="6" fill="#0b0d12"/><rect x="68" y="410" width="8" height="4" rx="2" fill="#fff6bf"/></g>
+  <!-- hero taxi (side view) -->
+  <g class="taxi-main" transform="translate(300 346)">
+    <g class="bob">
+      <ellipse cx="86" cy="86" rx="92" ry="7" fill="#000" opacity=".35"/>
+      <polygon class="beam" points="168,58 330,28 330,96" fill="url(#beam)"/>
+      <path d="M6 70 L6 52 Q8 44 20 42 L46 40 Q56 20 80 18 L116 18 Q138 20 148 40 L166 44 Q174 46 174 58 L174 72 Q174 80 166 80 L14 80 Q6 80 6 70Z" fill="#FFC400" stroke="#14171c" stroke-width="3"/>
+      <path d="M56 40 Q62 26 80 25 L96 25 L96 40Z" fill="#9fc3ea" stroke="#14171c" stroke-width="2.5"/>
+      <path d="M102 25 L116 25 Q130 27 138 40 L102 40Z" fill="#9fc3ea" stroke="#14171c" stroke-width="2.5"/>
+      <rect x="70" y="4" width="40" height="15" rx="4" fill="#14171c"/><text x="90" y="15.5" text-anchor="middle" font-size="10" font-weight="800" fill="#FFC400" font-family="Arial,sans-serif">TAXI</text>
+      <g fill="#14171c" opacity=".12"><rect x="12" y="60" width="156" height="6"/></g>
+      <rect x="162" y="54" width="12" height="9" rx="3" fill="#fff6bf"/><rect x="6" y="54" width="8" height="9" rx="3" fill="#ff4d4d"/>
+      <g class="wheel" style="transform-origin:42px 82px"><circle cx="42" cy="82" r="15" fill="#14171c"/><circle cx="42" cy="82" r="7" fill="#c9ced8"/><path d="M42 75 V89 M35 82 H49" stroke="#14171c" stroke-width="2"/></g>
+      <g class="wheel" style="transform-origin:138px 82px"><circle cx="138" cy="82" r="15" fill="#14171c"/><circle cx="138" cy="82" r="7" fill="#c9ced8"/><path d="M138 75 V89 M131 82 H145" stroke="#14171c" stroke-width="2"/></g>
+    </g>
+  </g>
+  <g class="speed"><rect x="130" y="392" width="70" height="3" rx="2" fill="#fff" opacity=".5"/><rect x="100" y="410" width="90" height="3" rx="2" fill="#fff" opacity=".4"/><rect x="140" y="440" width="60" height="3" rx="2" fill="#fff" opacity=".35"/></g>
+</svg>
+</div>

@@ -1,0 +1,10 @@
+{% extends "app.html" %}
+{% block title %}Review document{% endblock %}
+{% block heading %}Review: {{ doc.get_doc_type_display }} · {{ doc.driver }}{% endblock %}
+{% block content %}
+<div class="split" style="grid-template-columns:minmax(0,1fr) 420px">
+<div class="card">{% if is_image %}<img src="{{ doc.file.url }}" alt="document" style="max-width:100%;border-radius:12px">{% else %}<p><a class="btn" href="{{ doc.file.url }}" target="_blank">Open file</a></p>{% endif %}
+{% if doc.ocr_text %}<details style="margin-top:12px"><summary class="muted">OCR text (aid only)</summary><pre style="white-space:pre-wrap;font-size:.8rem">{{ doc.ocr_text }}</pre></details>{% endif %}</div>
+<div class="card"><div class="flash warning">OCR values below are suggestions. Compare them with the document and correct before approving.</div>
+<form method="post">{% csrf_token %}{% include "partials/_form.html" %}<div class="row"><button class="btn green grow" name="decision" value="approve">✅ Verify</button><button class="btn red grow" name="decision" value="reject">Reject</button></div></form></div>
+</div>{% endblock %}

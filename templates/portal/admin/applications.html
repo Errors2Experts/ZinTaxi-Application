@@ -1,0 +1,26 @@
+{% extends "app.html" %}
+{% block title %}Driver applications{% endblock %}
+{% block header %}{% include "partials/_head_root.html" with title="Driver Applications" sub="Approve drivers before they get rides" %}{% endblock %}
+{% block content %}
+<div class="tabs">
+  <a class="pill {% if status == 'pending' %}on{% endif %}" href="?status=pending">Pending <span class="c">{{ counts.pending }}</span></a>
+  <a class="pill {% if status == 'approved' %}on{% endif %}" href="?status=approved">Approved <span class="c">{{ counts.approved }}</span></a>
+  <a class="pill {% if status == 'rejected' %}on{% endif %}" href="?status=rejected">Rejected <span class="c">{{ counts.rejected }}</span></a>
+  <a class="pill {% if status == 'all' %}on{% endif %}" href="?status=all">All</a></div>
+<div class="cards">{% for d in apps %}
+<div class="bk app-card">
+  <div class="bk-h"><div style="display:flex;gap:12px;align-items:center"><span class="av" style="width:46px;height:46px;border-radius:50%;background:#eef2ff;color:#4f46e5;display:grid;place-items:center;font:600 15px var(--font-d)">{{ d.user.initials }}</span>
+    <div><b>{{ d.user.display_name }}</b><small>{{ d.user.phone }}{% if d.user.email %} · {{ d.user.email }}{% endif %}</small></div></div>
+    <div class="bk-t"><span class="badge {% if d.approval_status == 'approved' %}ok{% elif d.approval_status == 'rejected' %}bad{% else %}warn{% endif %}">{{ d.get_approval_status_display }}</span><small>{{ d.applied_at|date:"d M, H:i" }}</small></div></div>
+  <div class="kv"><span>Vehicle</span><b>{{ d.vehicle.registration_number }} · {{ d.vehicle.model_name }}</b></div>
+  <div class="kv"><span>Type / Fuel</span><b>{{ d.vehicle.get_vehicle_type_display }} · {{ d.vehicle.get_fuel_type_display }}{% if d.vehicle.manufacture_year %} · {{ d.vehicle.manufacture_year }}{% endif %}</b></div>
+  <div class="kv"><span>Licence</span><b>{{ d.license_number }} (exp {{ d.license_expiry|date:"d M Y" }})</b></div>
+  <div class="kv"><span>Experience</span><b>{{ d.experience_years|default:"-" }} yrs</b></div>
+  <div class="kv"><span>Address</span><b style="text-align:right;max-width:60%">{{ d.address|default:"-" }}</b></div>
+  <div class="bk-f" style="flex-wrap:wrap;gap:8px">{% for doc in d.documents.all %}<a class="chip" href="{% url 'portal:admin_document_review' doc.pk %}">📄 {{ doc.get_doc_type_display }} · {{ doc.get_status_display }}</a>{% endfor %}</div>
+  {% if d.approval_status == "rejected" %}<p class="muted small">Reason: {{ d.rejection_reason }}</p>{% endif %}
+  {% if d.approval_status != "approved" %}<form method="post" action="{% url 'portal:admin_application_action' d.pk %}" style="margin-top:10px">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn" name="action" value="approve" style="width:100%">✅ Approve driver</button></form>{% endif %}
+  {% if d.approval_status != "rejected" %}<form method="post" action="{% url 'portal:admin_application_action' d.pk %}" style="margin-top:8px;display:flex;gap:8px">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><input class="input" name="reason" placeholder="Reason (shown to the driver)"><button class="btn ghost" name="action" value="reject" style="min-width:0;padding:10px 16px">Reject</button></form>{% endif %}
+</div>
+{% empty %}<div class="card empty">No applications here.</div>{% endfor %}</div>
+{% endblock %}

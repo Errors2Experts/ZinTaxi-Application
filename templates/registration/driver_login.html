@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Driver login{% endblock %}
+{% block bodyclass %}auth{% endblock %}
+{% block body %}
+{% include "partials/_icons.html" %}
+{% include "registration/_hero_open.html" %}
+  <div class="auth-card">
+    <h1>Driver Login</h1>
+    <p class="sub">Enter registered mobile number to Continue.</p>
+    <form method="post">{% csrf_token %}
+      <div class="field"><label class="f" for="phone">Mobile Number</label>
+        <div class="inwrap ph"><span class="cc">+91</span><input class="in" id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="Enter 10-digit mobile number" required autofocus value="{{ request.POST.phone }}"></div>
+        {% if error %}<div class="err">{{ error }}</div>{% endif %}</div>
+      <button class="btn lg block">Continue</button>
+    </form>
+    <p class="center muted small" style="margin-top:14px">New driver? <a class="link" href="{% url 'portal:driver_apply' %}"><b>Apply to drive with us</b></a></p>
+    <p class="center muted small" style="margin:14px 0 0">We will send a 6-digit OTP to your WhatsApp.</p>
+    {% if debug %}<p class="muted small center" style="margin:8px 0 0">Demo drivers: 9000000101 – 9000000106</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

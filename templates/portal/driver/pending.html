@@ -1,0 +1,19 @@
+{% extends "app.html" %}
+{% block title %}Application status{% endblock %}
+{% block header %}{% include "partials/_head_root.html" with title="Application" sub="Zip Taxi driver application" %}{% endblock %}
+{% block content %}
+<div class="card" style="text-align:center;padding:36px 20px">
+  {% if p.approval_status == "rejected" %}
+  <div style="font-size:54px">😕</div><h2 style="justify-content:center">Application not approved</h2><p class="muted">{{ p.rejection_reason }}</p>
+  <p class="muted small">Please contact the Admin{% if SITE.support_phone %} on {{ SITE.support_phone }}{% endif %} to correct your details.</p>
+  {% else %}
+  <div class="check-anim" style="margin:0 auto 12px;background:#fffbeb"><svg viewBox="0 0 24 24" style="stroke:#b45309"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+  <h2 style="justify-content:center">Under review</h2>
+  <p class="muted">Thanks, {{ p.user.first_name }}! The Admin is checking your documents. You will get a WhatsApp / e-mail as soon as you are approved - then you can go online and receive rides.</p>
+  {% endif %}
+  <div class="kv" style="max-width:420px;margin:18px auto 0;text-align:left"><span>Vehicle</span><b>{{ p.vehicle.registration_number|default:"-" }}</b></div>
+  <div class="kv" style="max-width:420px;margin:0 auto;text-align:left"><span>Fuel</span><b>{{ p.vehicle.get_fuel_type_display|default:"-" }}</b></div>
+  <div class="kv" style="max-width:420px;margin:0 auto;text-align:left"><span>Applied</span><b>{{ p.applied_at|date:"d M Y, H:i"|default:"-" }}</b></div>
+  <a class="btn ghost" style="margin-top:16px" href="{% url 'portal:driver_documents' %}">View my documents</a>
+</div>
+{% endblock %}

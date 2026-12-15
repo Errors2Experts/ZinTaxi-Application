@@ -1,0 +1,10 @@
+{% for field in form.visible_fields %}
+<div class="field">
+  {% if field.field.widget.input_type == "checkbox" %}<label class="row" style="font-weight:600"><span>{{ field }}</span> {{ field.label }}</label>
+  {% else %}<label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% endif %}
+  {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+  {{ field.errors }}
+</div>
+{% endfor %}
+{% for h in form.hidden_fields %}{{ h }}{% endfor %}
+{% if form.non_field_errors %}<div class="flash error">{{ form.non_field_errors|join:" " }}</div>{% endif %}

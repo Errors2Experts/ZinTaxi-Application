@@ -1,0 +1,13 @@
+{% extends "app.html" %}
+{% block title %}Bookings{% endblock %}
+{% block header %}{% include "partials/_head_root.html" with title="Bookings" sub="Your assigned trips" %}{% endblock %}
+{% block content %}
+<div class="tabs" data-filter-for="#dList"><button class="pill on" data-f="all">All</button><button class="pill" data-f="started">Ongoing</button><button class="pill" data-f="assigned">Assigned</button><button class="pill" data-f="completed">Completed</button></div>
+<div id="dList">{% for b in page %}
+<a class="bk" href="{% url 'portal:driver_trip' b.pk %}" data-status="{{ b.status }}">
+  <div class="bk-h"><div><b>{{ b.customer.display_name }}</b><small>{{ b.code }}</small></div><div class="bk-t"><span class="badge b-{{ b.status }}">{{ b.get_status_display }}</span><small>{{ b.created_at|date:"d M, H:i" }}</small></div></div>
+  <div class="rt"><div><svg class="i p"><use href="#i-pin"/></svg>{{ b.pickup_address|truncatechars:34 }}</div><div><span class="d"></span>{{ b.drop_address|truncatechars:34 }}</div></div>
+  <div class="bk-f"><span class="chip">{{ b.get_trip_type_display }}</span><span class="meta">{{ b.distance_km|floatformat:"-1" }} km</span><b style="margin-left:auto;font-family:var(--font-d)">₹{{ b.shown_fare|floatformat:"-2" }}</b></div></a>
+{% empty %}<div class="card empty">No trips yet.</div>{% endfor %}</div>
+{% include "partials/_pager.html" %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "app.html" %}
+{% block title %}WhatsApp &amp; E-mail{% endblock %}
+{% block heading %}WhatsApp &amp; E-mail delivery{% endblock %}
+{% block content %}
+<div class="card"><h2>Status</h2>
+<p>WhatsApp provider: <span class="badge {% if wa_provider == 'console' %}warn{% else %}ok{% endif %}">{{ wa_provider }}</span>
+&nbsp; E-mail backend: <span class="badge {% if email_backend == 'console' %}warn{% else %}ok{% endif %}">{{ email_backend }}</span></p>
+<p class="muted small">Every notification (booking received, driver assigned, on the way, arrived, completed, new request for drivers, queue alerts for Admin) is sent to the user's WhatsApp number and e-mail automatically.
+<b>console</b> means nothing leaves the server yet: put your WhatsApp / SMTP keys in the server environment (see <code>.env.example</code> and <code>docs/MESSAGING.md</code>). Switch channels on or off in Configuration &rsaquo; Dispatch &amp; site.</p>
+<form method="post" class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end">{% csrf_token %}
+<label>WhatsApp number<br><input name="phone" placeholder="9876543210" class="in"></label>
+<label>E-mail<br><input name="email" type="email" placeholder="you@example.com" class="in"></label>
+<button class="btn">Send test message</button></form></div>
+<div class="card flush"><div style="padding:16px 20px 0"><h2>Message log</h2></div><div class="tscroll"><table class="t"><thead><tr><th>Time</th><th>Channel</th><th>To</th><th>Message</th><th>Result</th></tr></thead><tbody>
+{% for m in page %}<tr><td class="small">{{ m.created_at|date:"d M H:i:s" }}</td><td>{{ m.get_channel_display }}</td><td>{{ m.to }}</td><td class="small" style="max-width:340px;white-space:pre-line">{{ m.body|truncatechars:160 }}</td>
+<td><span class="badge {% if m.state == 'sent' %}ok{% elif m.state == 'failed' %}bad{% else %}warn{% endif %}">{{ m.get_state_display }}</span>{% if m.detail %}<br><span class="muted small">{{ m.detail }}</span>{% endif %}</td></tr>{% empty %}<tr><td colspan="5" class="empty">Nothing sent yet.</td></tr>{% endfor %}</tbody></table></div>
+{% include "partials/_pager.html" %}</div>
+{% endblock %}

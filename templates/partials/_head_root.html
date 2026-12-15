@@ -1,0 +1,5 @@
+<header class="m-top">
+  <a class="m-brand" href="{% url 'portal:home' %}">{% include "partials/_logo_pin.html" %}<span><b>{{ SITE.company_name }}</b><small>{{ role_label }}</small></span></a>
+  {% include "partials/_head_right.html" %}
+</header>
+<div class="m-hello"><h1>{{ title }}</h1>{% if sub %}<p>{{ sub }}</p>{% endif %}</div>

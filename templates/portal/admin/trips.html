@@ -1,0 +1,8 @@
+{% extends "app.html" %}
+{% block title %}Trips{% endblock %}
+{% block header %}{% include "partials/_head_root.html" with title="Trips" sub="Track and manage all trips" %}{% endblock %}
+{% block content %}
+<div class="tabs" data-filter-for="#tList">
+  <button class="pill on" data-f="all">All</button><button class="pill" data-f="started">Ongoing</button><button class="pill" data-f="assigned">Scheduled</button><button class="pill" data-f="completed">Completed</button><button class="pill" data-f="cancelled">Cancelled</button></div>
+<div id="tList">{% for b in trips %}{% include "partials/_bk_card.html" %}{% empty %}<div class="card empty">No trips yet.</div>{% endfor %}</div>
+{% endblock %}

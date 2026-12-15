@@ -1,0 +1,26 @@
+{% extends "app.html" %}
+{% load static %}
+{% block title %}Configuration{% endblock %}
+{% block heading %}Configuration{% endblock %}
+{% block head %}{% include "partials/_leaflet_head.html" %}{% endblock %}
+{% block content %}
+<div class="seg" style="margin-bottom:16px" id="tabs"><button data-t="fares" class="{% if tab == 'fares' %}on{% endif %}">💰 Fares</button><button data-t="city" class="{% if tab == 'city' %}on{% endif %}">🗺 City boundary</button><button data-t="site" class="{% if tab == 'site' %}on{% endif %}">⚙️ Dispatch &amp; site</button></div>
+<div class="flash warning" id="oi01">Fare values shown are <b>illustrative</b> (FDS FR-F-02/07) until the Client closes open item OI-01 (final fare chart and tax treatment).</div>
+
+<div class="pane" id="p-fares" {% if tab != 'fares' %}hidden{% endif %}>
+<form method="post">{% csrf_token %}<input type="hidden" name="which" value="fares">{{ fares.management_form }}
+{% for f in fares %}<div class="card"><h2>{{ f.instance.get_trip_type_display }} trips</h2>{% for h in f.hidden_fields %}{{ h }}{% endfor %}
+<div class="grid g4" style="gap:0 14px">{% for field in f.visible_fields %}<div class="field"><label>{{ field.label }}</label>{{ field }}{{ field.errors }}</div>{% endfor %}</div></div>{% endfor %}
+<button class="btn">Save fares</button></form></div>
+
+<div class="pane" id="p-city" {% if tab != 'city' %}hidden{% endif %}>
+<div class="split" style="grid-template-columns:minmax(0,1fr) 380px"><div class="card flush mapwrap" style="height:480px"><div id="map"></div><div class="map-hud"><div class="hud">Tap the map to move the city centre</div></div></div>
+<div class="card"><h2>City boundary (FR-V-04)</h2><p class="muted small">Used for inside / outside per-km pricing and the Inside / Outside City status of each driver.</p>
+<form method="post">{% csrf_token %}<input type="hidden" name="which" value="city">{% include "partials/_form.html" with form=city %}<button class="btn">Save boundary</button></form></div></div></div>
+
+<div class="pane" id="p-site" {% if tab != 'site' %}hidden{% endif %}><div class="card" style="max-width:720px"><form method="post">{% csrf_token %}<input type="hidden" name="which" value="site">{% include "partials/_form.html" with form=site %}<button class="btn">Save settings</button></form></div></div>
+{% endblock %}
+{% block scripts %}
+{% include "partials/_leaflet_js.html" %}
+<script src="{% static 'js/config_map.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "app.html" %}
+{% block title %}Vehicles{% endblock %}
+{% block heading %}Vehicles &amp; driver association{% endblock %}
+{% block topextra %}<a class="btn sm" href="{% url 'portal:admin_vehicle_form' %}">＋ Add vehicle</a>{% endblock %}
+{% block content %}<div class="card flush tscroll"><table class="t"><thead><tr><th>Registration</th><th>Type / model</th><th>Seats</th><th>Status</th><th>Associated drivers (max 2)</th><th></th></tr></thead><tbody>
+{% for v in vehicles %}<tr><td><span class="plate" style="background:var(--y);border:2px solid var(--ink);border-radius:7px;padding:1px 9px;font-weight:800">{{ v.registration_number }}</span></td><td>{{ v.get_vehicle_type_display }} {{ v.model_name }}</td><td>{{ v.seats }}</td><td><span class="badge {% if v.status == 'active' %}ok{% else %}warn{% endif %}">{{ v.get_status_display }}</span></td>
+<td>{% for d in v.drivers.all %}<span class="badge info">{{ d.user.display_name }}</span> {% empty %}<span class="muted">none</span>{% endfor %} <span class="muted small">({{ v.drivers.all|length }}/2)</span></td><td><a class="btn sm ghost" href="{% url 'portal:admin_vehicle_form' v.pk %}">Edit</a></td></tr>
+{% empty %}<tr><td colspan="6" class="empty">No vehicles yet.</td></tr>{% endfor %}</tbody></table></div>
+<p class="muted small">Link a driver to a vehicle from <b>Drivers → Edit</b>. The system refuses a third driver on the same vehicle.</p>{% endblock %}

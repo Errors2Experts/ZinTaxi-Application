@@ -1,0 +1,9 @@
+<a class="bk" href="{% url 'portal:admin_booking' b.pk %}" data-status="{{ b.status }}" data-text="{{ b.code }} {{ b.customer.display_name }} {{ b.pickup_address }} {{ b.drop_address }}">
+  <div class="bk-h"><div><b>{{ b.customer.display_name }}</b><small>{{ b.code }}</small></div>
+    <div class="bk-t"><span class="badge b-{{ b.status }}">{{ b.get_status_display }}</span><small>{{ b.created_at|date:"d M, H:i" }}</small></div></div>
+  <div class="rt"><div><svg class="i p"><use href="#i-pin"/></svg>{{ b.pickup_address|truncatechars:34 }}</div><div><span class="d"></span>{{ b.drop_address|truncatechars:34 }}</div></div>
+  <div class="bk-f"><span class="chip">{{ b.get_trip_type_display }}</span>
+    <span class="meta"><svg class="i"><use href="#i-users"/></svg>{{ b.passengers }} <svg class="i"><use href="#i-route"/></svg>{{ b.distance_km|floatformat:"-1" }} km</span>
+    <b style="margin-left:auto;font-family:var(--font-d)">₹{{ b.shown_fare|floatformat:"-2" }}</b></div>
+  {% if b.driver %}<div class="meta" style="margin-top:8px"><svg class="i"><use href="#i-car"/></svg>{{ b.driver.user.display_name }}{% if b.vehicle %} · {{ b.vehicle.registration_number }}{% endif %}</div>{% endif %}
+</a>

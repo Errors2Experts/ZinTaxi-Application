@@ -1,0 +1,39 @@
+{% extends "app.html" %}
+{% load static %}
+{% block title %}{{ b.code }}{% endblock %}
+{% block heading %}Booking {{ b.code }}{% endblock %}
+{% block head %}{% include "partials/_leaflet_head.html" %}{% endblock %}
+{% block topextra %}<span class="badge b-{{ b.status }}" id="topStatus">{{ b.get_status_display }}</span>{% endblock %}
+{% block content %}
+{% if b.in_admin_queue %}<div class="flash warning">⚠️ This booking is waiting for a driver. Pick one below.</div>{% endif %}
+{% include "portal/_track_body.html" with role="admin" %}
+<div class="grid g2" style="margin-top:20px">
+  <div>
+  <div class="card"><div class="sec"><h2>Customer</h2></div><div class="dv" style="box-shadow:none;padding:0"><span class="av" style="background:#eef2ff;color:#4f46e5">{{ b.customer.initials }}</span><span class="grow"><b>{{ b.customer.display_name }}</b><small>{{ b.customer.phone }}</small></span><a class="btn ghost" style="min-width:0;padding:8px 14px" href="tel:{{ b.customer.phone }}"><svg class="i sm"><use href="#i-phone"/></svg></a></div></div>
+  <div class="card"><div class="sec"><h2>Fare Estimate</h2><span class="chip">{{ b.get_trip_type_display }}</span></div>
+    {% include "partials/_fare.html" with fare=b.shown_breakdown %}</div>
+  <div class="card"><div class="sec"><h2>Assign Driver</h2><span class="chip">{% if auto_on %}Auto: nearest within {{ radius|floatformat:"-1" }} km{% else %}Manual mode{% endif %}</span></div>
+    {% for c in cands %}{% if not c.d.is_blocked %}<form method="post" class="pickf">{% csrf_token %}<input type="hidden" name="action" value="assign"><input type="hidden" name="driver" value="{{ c.d.pk }}">
+      <button class="pick {% if b.driver_id == c.d.pk %}on{% endif %}" {% if b.status == "completed" or b.status == "cancelled" %}disabled{% endif %}><span class="av">{{ c.d.user.initials }}</span>
+        <span class="grow"><b>{{ c.d.user.display_name }}</b><small>{{ c.d.vehicle|default:"no vehicle" }}{% if c.km is not None %} • {{ c.km|floatformat:1 }} km away{% if c.near %} ✓ nearby{% endif %}{% endif %}</small></span>
+        <span class="badge b-{{ c.d.status }}">{% if c.busy %}On trip{% else %}{{ c.d.get_status_display }}{% endif %}</span></button></form>{% endif %}{% empty %}<div class="empty">No drivers.</div>{% endfor %}
+    <p class="muted small">To use a different vehicle, use "Assign with vehicle" below - a vehicle not associated with the driver starts the 10-day ID-block timer when the trip completes.</p></div>
+  </div>
+  <div>
+    <div class="card"><h2>🛠 Admin actions</h2>
+      {% if b.status != "completed" and b.status != "cancelled" %}
+      <form method="post" class="row wrap" style="margin-bottom:12px">{% csrf_token %}<input type="hidden" name="action" value="status"><select name="to" class="input select" style="max-width:200px">{% for v,l in flow %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select><button class="btn sm dark">Set status</button></form>
+      <form method="post" class="row wrap" style="margin-bottom:12px">{% csrf_token %}<input type="hidden" name="action" value="assign"><select name="driver" class="input select" style="max-width:170px">{% for c in cands %}{% if not c.d.is_blocked %}<option value="{{ c.d.pk }}">{{ c.d.user.display_name }}</option>{% endif %}{% endfor %}</select><select name="vehicle" class="input select" style="max-width:170px"><option value="">Driver's vehicle</option>{% for v in vehicles %}<option value="{{ v.pk }}">{{ v.registration_number }}</option>{% endfor %}</select><button class="btn sm">Assign with vehicle</button></form>
+      <form method="post" onsubmit="return confirm('Cancel this booking?')">{% csrf_token %}<input type="hidden" name="action" value="cancel"><button class="btn sm red">Cancel booking</button></form>
+      {% else %}<p class="muted">This booking is closed.</p>{% endif %}</div>
+    <div class="card"><h2>💰 Extra charges (FR-F-07/08)</h2><form method="post">{% csrf_token %}<input type="hidden" name="action" value="extras">
+      <div class="grid g2" style="gap:0 14px">{% for f in extras.visible_fields %}<div class="field"><label>{{ f.label }}</label>{{ f }}</div>{% endfor %}</div><button class="btn sm">Save{% if b.status == "completed" %} &amp; recalculate fare{% endif %}</button></form></div>
+    <div class="card"><h2>🕒 History</h2>{% for l in log %}<div class="row small" style="padding:4px 0"><span class="badge b-{{ l.status }}">{{ l.status }}</span><span class="grow muted">{{ l.note }}</span><span class="muted">{{ l.at|date:"d M H:i:s" }}</span></div>{% endfor %}
+      {% for a in alog %}<div class="row small muted" style="padding:2px 0">🎯 {{ a.get_outcome_display }}{% if a.driver %} · {{ a.driver.user.display_name }}{% endif %}{% if a.distance_km %} · {{ a.distance_km }} km{% endif %}<span class="grow"></span>{{ a.at|date:"H:i:s" }}</div>{% endfor %}</div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+{% include "partials/_leaflet_js.html" %}
+<script src="{% static 'js/track.js' %}"></script>
+{% endblock %}

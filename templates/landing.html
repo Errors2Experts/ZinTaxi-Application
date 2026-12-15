@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ SITE.company_name }} - Book a taxi in Dindigul{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/site.css' %}">{% endblock %}
+{% block bodyclass %}site{% endblock %}
+{% block body %}
+{% include "partials/_icons.html" %}
+{% include "partials/_site_nav.html" %}
+
+<section class="s-hero" id="home">
+  <div class="slides" id="slides">
+    <div class="slide on" style="--bg:url('{% static 'img/hero-car.jpg' %}')"><div class="bgimg"></div>
+      <div class="wrap copy"><span class="kicker">Fast · Safe · Affordable</span><h1>Your taxi, just a <em>tap</em> away</h1><p>Book local, one-way and round trips with the fare shown up front. The nearest driver within 6&nbsp;km is assigned automatically.</p>
+        <div class="row"><a class="s-btn lg" href="{% if user.is_authenticated %}{% url 'portal:home' %}{% else %}{% url 'accounts:register' %}{% endif %}">🚖 Book a ride</a><a class="s-btn lg ghost" href="{% url 'portal:demo' %}">▶ Watch live demo</a></div></div></div>
+    <div class="slide" style="--bg:none"><div class="bgscene">{% include "partials/_scene.html" %}</div>
+      <div class="wrap copy"><span class="kicker">Live tracking</span><h1>Watch your driver <em>arrive</em> in real time</h1><p>See the taxi glide towards you on the map with ETA, trip status and WhatsApp updates at every step.</p>
+        <div class="row"><a class="s-btn lg" href="{% url 'accounts:register' %}">Get started</a></div></div></div>
+    <div class="slide slide-road"><div class="road"><div class="lane"></div><div class="rcar"><svg viewBox="0 0 120 56"><use href="#car-yellow"/></svg></div><div class="rcar c2"><svg viewBox="0 0 120 56"><use href="#car-blue"/></svg></div></div>
+      <div class="wrap copy"><span class="kicker">Outstation &amp; round trips</span><h1>Go further with <em>clear pricing</em></h1><p>Local, one-way and round-trip fares with a transparent breakdown. Pay the driver by cash (COD) or UPI.</p>
+        <div class="row"><a class="s-btn lg" href="{% url 'accounts:register' %}">Plan a trip</a></div></div></div>
+    <div class="slide slide-drive"><div class="orbs"><i></i><i></i><i></i></div>
+      <div class="wrap copy"><span class="kicker">Drivers wanted</span><h1>Drive with <em>{{ SITE.company_name }}</em> &amp; earn more</h1><p>Apply online with your vehicle details. Once the admin approves your documents you start receiving rides near you.</p>
+        <div class="row"><a class="s-btn lg" href="{% url 'portal:driver_apply' %}">Apply to drive</a><a class="s-btn lg ghost" href="{% url 'accounts:driver_login' %}">Driver login</a></div></div></div>
+  </div>
+  <button class="arrow prev" id="sPrev" aria-label="Previous">‹</button><button class="arrow next" id="sNext" aria-label="Next">›</button>
+  <div class="dots" id="sDots"></div><div class="bar"><i id="sBar"></i></div>
+  <div class="s-float"><div class="wrap"><div class="quick">
+    <div class="qi"><span class="dot g"></span><input placeholder="Pickup location" id="qFrom"></div><div class="qi"><span class="dot r"></span><input placeholder="Where to?" id="qTo"></div>
+    <a class="s-btn" id="qGo" href="{% if user.is_authenticated %}{% url 'portal:customer_book' %}{% else %}{% url 'accounts:register' %}{% endif %}">See fares →</a></div></div></div>
+</section>
+
+<section class="s-sec stats-strip"><div class="wrap">
+  <div class="cnt"><b data-count="25000" data-suffix="+">0</b><span>Happy riders</span></div><div class="cnt"><b data-count="120" data-suffix="+">0</b><span>Verified drivers</span></div>
+  <div class="cnt"><b data-count="6" data-suffix=" km">0</b><span>Auto-assign radius</span></div><div class="cnt"><b data-count="24" data-suffix="×7">0</b><span>Support &amp; service</span></div></div></section>
+
+<section class="s-sec" id="about"><div class="wrap about">
+  <div class="about-art reveal"><div class="blob"></div><svg viewBox="0 0 120 56" class="big-car"><use href="#car-yellow"/></svg><div class="badge1"><b>10+</b><span>years of local trust</span></div><div class="badge2">⭐ 4.8 rating</div></div>
+  <div class="reveal"><span class="eyebrow">About us</span><h2>Dindigul's own taxi service, now fully digital</h2>
+    <p>{{ SITE.company_name }} connects riders with licensed local drivers. Every driver is verified by our admin team before they ever get a ride, and every trip is tracked live so you always know who is coming and when.</p>
+    <ul class="ticks"><li>Nearest driver within 6&nbsp;km assigned automatically - or hand-picked by our team</li><li>Upfront fare with a clear breakdown; waiting charges only with your OK</li><li>Pay by cash (COD) or UPI when the ride ends</li><li>WhatsApp and e-mail updates for every booking</li></ul>
+    <a class="s-btn" href="{% url 'accounts:register' %}">Create free account</a></div></div></section>
+
+<section class="s-sec alt" id="services"><div class="wrap"><div class="head reveal"><span class="eyebrow">What we offer</span><h2>Rides for every need</h2></div>
+  <div class="svc">
+    <div class="sv reveal"><div class="ic">🏙️</div><h3>Local rides</h3><p>Quick trips inside the city - market, hospital, station, office.</p></div>
+    <div class="sv reveal"><div class="ic">🛣️</div><h3>One-way trips</h3><p>Drop to another town with no return charge.</p></div>
+    <div class="sv reveal"><div class="ic">🔁</div><h3>Round trips</h3><p>Temple tours, family visits, business trips - we wait and bring you back.</p></div>
+    <div class="sv reveal"><div class="ic">✈️</div><h3>Airport &amp; station</h3><p>On-time pickups for flights and trains with live tracking.</p></div>
+    <div class="sv reveal"><div class="ic">💍</div><h3>Events &amp; weddings</h3><p>Comfortable cars for your guests, booked in advance.</p></div>
+    <div class="sv reveal"><div class="ic">🧑‍✈️</div><h3>Drive &amp; earn</h3><p>Own a car? Join our driver network and earn on every trip.</p></div></div></div></section>
+
+<section class="s-sec" id="fleet"><div class="wrap"><div class="head reveal"><span class="eyebrow">Our fleet</span><h2>Pick the car that fits</h2></div>
+  <div class="fleet">
+    <div class="fc reveal"><svg viewBox="0 0 120 56"><use href="#car-yellow"/></svg><h3>Hatchback</h3><p>Petrol · CNG · 4 seats</p></div>
+    <div class="fc reveal"><svg viewBox="0 0 120 56"><use href="#car-blue"/></svg><h3>Sedan</h3><p>Petrol · Diesel · 4 seats</p></div>
+    <div class="fc reveal"><svg viewBox="0 0 120 56"><use href="#car-dark"/></svg><h3>SUV</h3><p>Diesel · 6-7 seats</p></div>
+    <div class="fc reveal"><svg viewBox="0 0 120 56"><use href="#car-white"/></svg><h3>Van</h3><p>Diesel · 8-12 seats</p></div></div></div></section>
+
+<section class="s-sec dark" id="how"><div class="wrap"><div class="head reveal"><span class="eyebrow">How it works</span><h2>Four simple steps</h2></div>
+  <div class="steps4"><div class="st4 reveal"><b>1</b><h3>Choose route</h3><p>Pickup and drop on the map - fare appears instantly.</p></div>
+    <div class="st4 reveal"><b>2</b><h3>Driver assigned</h3><p>Nearest driver within 6 km, or assigned by our team.</p></div>
+    <div class="st4 reveal"><b>3</b><h3>Track live</h3><p>Watch your taxi arrive with ETA and updates.</p></div>
+    <div class="st4 reveal"><b>4</b><h3>Ride &amp; pay</h3><p>Pay your driver by cash or UPI at the end.</p></div></div></div></section>
+
+<section class="s-sec"><div class="wrap"><div class="head reveal"><span class="eyebrow">Why {{ SITE.company_name }}</span><h2>Built on trust and safety</h2></div>
+  <div class="why"><div class="wy reveal"><b>✔</b><h3>Admin-approved drivers</h3><p>Licence, RC and insurance checked before the first ride.</p></div><div class="wy reveal"><b>📍</b><h3>Live GPS</h3><p>Every trip tracked from pickup to drop.</p></div><div class="wy reveal"><b>🔒</b><h3>Secure admin access</h3><p>OTP-protected admin panel keeps your data safe.</p></div><div class="wy reveal"><b>💬</b><h3>WhatsApp updates</h3><p>Booking, driver and payment messages straight to your phone.</p></div></div></div></section>
+
+<section class="s-sec alt"><div class="wrap"><div class="head reveal"><span class="eyebrow">Testimonials</span><h2>Loved by riders</h2></div>
+  <div class="tslider" id="tSlider"><div class="tt on"><p>“Booked at 6 AM for the bus stand - the taxi reached before me. Live tracking is superb.”</p><b>Karthik R.</b><span>Dindigul</span></div>
+    <div class="tt"><p>“The fare was exactly what they showed. The driver asked before charging waiting time - very fair.”</p><b>Meena S.</b><span>Palani</span></div>
+    <div class="tt"><p>“As a driver, approval was quick and I started getting rides the next day.”</p><b>Murugan P.</b><span>Driver partner</span></div>
+    <div class="tdots" id="tDots"></div></div></div></section>
+
+<section class="s-cta-band"><div class="wrap"><div><h2>Ready to ride?</h2><p>Create your free account and book your first taxi in under a minute.</p></div><div class="row"><a class="s-btn lg" href="{% url 'accounts:register' %}">Book a ride</a><a class="s-btn lg ghost" href="{% url 'portal:driver_apply' %}">Become a driver</a></div></div></section>
+
+{% include "partials/_site_foot.html" %}
+{% include "partials/_cars.html" %}
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/site.js' %}"></script>{% endblock %}

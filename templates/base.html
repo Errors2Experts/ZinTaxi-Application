@@ -1,0 +1,25 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d4ed8">
+  <title>{% block title %}{{ SITE.company_name }}{% endblock %} &middot; {{ SITE.company_name }}</title>
+  <link rel="manifest" href="{% url 'portal:manifest' %}">
+  <link rel="icon" href="{% static 'img/icon-192.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'img/icon-192.png' %}">
+  <link rel="preload" href="{% static 'fonts/sora-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <link rel="stylesheet" href="{% static 'css/mobile.css' %}">
+  <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+  {{ zt_config|json_script:"zt-config" }}
+  {% block body %}{% endblock %}
+  <script src="{% static 'js/app.js' %}"></script>
+  <script src="{% static 'js/ui.js' %}"></script>
+  {% block scripts %}{% endblock %}
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("{% url 'portal:sw' %}").catch(function () {});</script>
+</body>
+</html>

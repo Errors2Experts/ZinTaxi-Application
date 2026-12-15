@@ -1,0 +1,12 @@
+{% extends "app.html" %}
+{% block title %}Customers{% endblock %}
+{% block header %}{% include "partials/_head_root.html" with title="Customer Management" sub="All registered customers" %}{% endblock %}
+{% block content %}
+<form class="search" method="get"><svg class="i"><use href="#i-search"/></svg><input name="q" value="{{ q }}" placeholder="Name, mobile, e-mail"></form>
+<div class="cards">{% for u in page %}
+<div class="dv"><span class="av" style="background:#eef2ff;color:#4f46e5">{{ u.initials }}</span>
+  <span class="grow"><b>{{ u.display_name }}</b><small>{{ u.phone }}{% if u.email %} • {{ u.email }}{% endif %}</small><span class="meta"><span class="chip">{{ u.n }} bookings</span><span>Joined {{ u.date_joined|date:"d M Y" }}</span></span></span>
+  <form method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ u.pk }}"><button class="btn ghost" style="min-width:0;padding:8px 14px">{% if u.is_active %}Deactivate{% else %}Activate{% endif %}</button></form></div>
+{% empty %}<div class="card empty">No customers yet.</div>{% endfor %}</div>
+{% include "partials/_pager.html" %}
+{% endblock %}

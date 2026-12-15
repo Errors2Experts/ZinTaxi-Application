@@ -1,0 +1,28 @@
+{% extends "app.html" %}
+{% block title %}More{% endblock %}
+{% block header %}{% include "partials/_head_root.html" with title="More" sub="All tools and settings" %}{% endblock %}
+{% block content %}
+<div class="sec"><h2>Operations</h2></div>
+<div class="card flush">
+<a class="mi" href="{% url 'portal:admin_customers' %}"><svg class="i"><use href="#i-users"/></svg><span style="flex:1">Customer Management</span><svg class="i sm"><use href="#i-right"/></svg></a>
+<a class="mi" href="{% url 'portal:admin_drivers' %}"><svg class="i"><use href="#i-user"/></svg><span style="flex:1">Driver Management</span><svg class="i sm"><use href="#i-right"/></svg></a>
+<a class="mi" href="{% url 'portal:admin_vehicles' %}"><svg class="i"><use href="#i-car"/></svg><span style="flex:1">Vehicles</span><svg class="i sm"><use href="#i-right"/></svg></a>
+<a class="mi" href="{% url 'portal:admin_live' %}"><svg class="i"><use href="#i-pin"/></svg><span style="flex:1">Live Driver Location</span><svg class="i sm"><use href="#i-right"/></svg></a>
+</div>
+<div class="sec"><h2>Driver Operations</h2></div>
+<div class="card flush">
+<a class="mi" href="{% url 'portal:admin_applications' %}"><svg class="i"><use href="#i-usercheck"/></svg><span style="flex:1">Driver Applications</span><svg class="i sm"><use href="#i-right"/></svg></a>
+<a class="mi" href="{% url 'portal:admin_documents' %}"><svg class="i"><use href="#i-filecheck"/></svg><span style="flex:1">Document Verification</span><svg class="i sm"><use href="#i-right"/></svg></a>
+<a class="mi" href="{% url 'portal:admin_blocked' %}"><svg class="i"><use href="#i-alert"/></svg><span style="flex:1">Blocked Drivers</span><svg class="i sm"><use href="#i-right"/></svg></a>
+<a class="mi" href="{% url 'portal:admin_attendance' %}"><svg class="i"><use href="#i-clock"/></svg><span style="flex:1">Attendance</span><svg class="i sm"><use href="#i-right"/></svg></a>
+</div>
+<div class="sec"><h2>Business & Reports</h2></div>
+<div class="card flush">
+<a class="mi" href="{% url 'portal:admin_fees' %}"><svg class="i"><use href="#i-wallet"/></svg><span style="flex:1">Platform Fees</span><svg class="i sm"><use href="#i-right"/></svg></a>
+<a class="mi" href="{% url 'portal:admin_config' %}"><svg class="i"><use href="#i-sliders"/></svg><span style="flex:1">Fare Configuration</span><svg class="i sm"><use href="#i-right"/></svg></a>
+<a class="mi" href="{% url 'portal:admin_reports' %}"><svg class="i"><use href="#i-chart"/></svg><span style="flex:1">Reports & Analytics</span><svg class="i sm"><use href="#i-right"/></svg></a>
+<a class="mi" href="{% url 'portal:admin_assignment_log' %}"><svg class="i"><use href="#i-history"/></svg><span style="flex:1">Assignment Log</span><svg class="i sm"><use href="#i-right"/></svg></a>
+<a class="mi" href="{% url 'portal:admin_messages' %}"><svg class="i"><use href="#i-msg"/></svg><span style="flex:1">Message Log (WhatsApp/Email)</span><svg class="i sm"><use href="#i-right"/></svg></a>
+</div>
+<a class="btn ghost" href="{% url 'accounts:logout' %}"><svg class="i sm"><use href="#i-out"/></svg> Sign out</a>
+{% endblock %}

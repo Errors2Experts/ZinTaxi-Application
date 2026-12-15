@@ -1,0 +1,17 @@
+{% extends "app.html" %}
+{% block title %}Drivers{% endblock %}
+{% block header %}{% include "partials/_head_root.html" with title="Driver Management" sub="Manage drivers and their documents" %}{% endblock %}
+{% block content %}
+<div class="search"><svg class="i"><use href="#i-search"/></svg><input data-search-in="#drvList" placeholder="Search by name, phone or vehicle"></div>
+<div class="tabs" data-filter-for="#drvList"><button class="pill on" data-f="all">All</button><button class="pill" data-f="available">Available</button><button class="pill" data-f="busy">Busy</button><button class="pill" data-f="offline">Offline</button></div>
+<div id="drvList" class="cards">{% for d in page %}
+<a class="dv" href="{% url 'portal:admin_driver_form' d.pk %}" data-status="{{ d.status }}" data-text="{{ d.user.display_name }} {{ d.user.phone }} {{ d.vehicle }}">
+  <span class="av">{{ d.user.initials }}</span>
+  <span class="grow"><b>{{ d.user.display_name }}</b><small>{{ d.vehicle|default:"No vehicle" }} • {{ d.user.phone }}</small>
+    <span class="meta">{% if d.is_blocked %}<span class="badge bad">Blocked</span>{% elif d.license_days_left is not None and d.license_days_left < 0 %}<span class="badge bad">Licence Expired</span>{% elif d.license_days_left is not None and d.license_days_left < 30 %}<span class="badge warn">Licence in {{ d.license_days_left }}d</span>{% else %}<span class="badge ok">Docs Verified</span>{% endif %}
+    {% if d.last_location_at %}<span>{{ d.last_location_at|timesince }} ago</span>{% endif %}</span></span>
+  <span class="badge s {{ d.status }} b-{{ d.status }}">{{ d.get_status_display }}</span></a>
+{% empty %}<div class="card empty">No drivers.</div>{% endfor %}</div>
+{% include "partials/_pager.html" %}
+<a class="btn" href="{% url 'portal:admin_driver_form' %}"><svg class="i sm"><use href="#i-plus"/></svg> Add driver</a>
+{% endblock %}

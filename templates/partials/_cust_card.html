@@ -1,0 +1,5 @@
+<a class="bk ccard" href="{% url 'portal:customer_booking' b.pk %}" style="--i:{{ forloop.counter0 }}">
+  <div class="bk-h"><div><b>{{ b.code }}</b><small>{{ b.created_at|date:"d M Y, H:i" }}</small></div><div class="bk-t"><span class="badge b-{{ b.status }}">{{ b.get_status_display }}</span></div></div>
+  <div class="rt"><div><svg class="i p"><use href="#i-pin"/></svg>{{ b.pickup_address|truncatechars:34 }}</div><div><span class="d"></span>{{ b.drop_address|truncatechars:34 }}</div></div>
+  <div class="bk-f"><span class="chip">{{ b.get_trip_type_display }}</span>{% if b.driver %}<span class="meta">🚖 {{ b.driver.user.display_name }}</span>{% endif %}<b style="margin-left:auto;font-family:var(--font-d)">₹{{ b.shown_fare|floatformat:"-2" }}</b></div>
+</a>

@@ -1,0 +1,46 @@
+{# Live tracking layout shared by Customer (own trip) and Admin (any trip). #}
+<div id="trackRoot" data-id="{{ b.pk }}" data-role="{{ role }}" data-status="{{ b.status }}" data-cancel="{% if role == 'admin' or SITE.allow_customer_cancel %}1{% else %}0{% endif %}">
+<div class="split" style="grid-template-columns:minmax(0,1fr) 380px">
+  <div class="card flush mapwrap" style="height:calc(100vh - 140px);min-height:520px">
+    <div id="map"></div>
+    <div class="map-hud">
+      <div class="hud eta hide" id="etaHud" style="background:var(--ink);color:#fff"><div><b id="etaMin" style="color:var(--y)">--</b><small style="color:#aab">min away</small></div></div>
+      <div class="hud"><span class="live-dot" id="liveDot"></span><div><span id="hudStatus">{{ b.get_status_display }}</span><small id="hudSub">Updating live</small></div></div>
+      <div class="hud hide" id="cityHud"><span id="cityTxt"></span></div>
+    </div>
+    <div class="sheet hide" id="finding">
+      <div class="finding"><div class="dots"><span></span><span></span><span></span></div><h3 style="margin:8px 0 2px">Finding your driver…</h3><p class="muted small" style="margin:0">We are matching you with the nearest available taxi.</p></div>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <div class="stepper" id="stepper"><div class="fill" id="stepFill"></div>
+        <div class="step" data-i="0"><div class="dot">1</div>Assigned</div><div class="step" data-i="1"><div class="dot">2</div>On the way</div><div class="step" data-i="2"><div class="dot">3</div>Arrived</div><div class="step" data-i="3"><div class="dot">4</div>In trip</div><div class="step" data-i="4"><div class="dot">5</div>Done</div>
+      </div>
+      <div style="margin-top:18px" id="progWrap" class="hide"><div class="row small muted" style="justify-content:space-between"><span id="progLbl">Trip progress</span><span id="progPct">0%</span></div><div class="progress"><i id="progBar"></i></div></div>
+    </div>
+    <div class="card hide" id="driverCard">
+      <h2>Your driver</h2>
+      <div class="drv"><span class="avatar lg" id="drvAvatar">?</span><div class="meta grow"><b id="drvName"></b><div class="muted small" id="drvModel"></div><span class="plate" id="drvPlate"></span></div>
+        <a class="btn sm dark" id="drvCall" href="#">📞 Call</a></div>
+    </div>
+    <div class="card hide" id="doneBox" style="text-align:center">
+      <div class="check-anim"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+      <h2 style="justify-content:center">Trip completed</h2><p class="muted" style="margin:0">Total fare</p><div style="font-size:2.2rem;font-weight:800" id="doneFare">₹0</div><div id="payInfo" class="hide" style="margin-top:8px"></div>
+      <p class="muted small">Please pay your driver using the UPI QR shown on their phone.</p>
+    </div>
+    <div class="card">
+      <h2>Trip details</h2>
+      <div class="route-line"><span class="p"></span><div>{{ b.pickup_address }}</div><span class="p d"></span><div>{{ b.drop_address }}</div></div>
+      <dl class="kv" style="margin-top:14px">
+        <dt>Type</dt><dd>{{ b.get_trip_type_display }} &middot; {{ b.passengers }} pax</dd>
+        <dt>Distance</dt><dd>{{ b.distance_km }} km</dd>
+        {% if role == "admin" %}<dt>Customer</dt><dd>{{ b.customer.display_name }} &middot; {{ b.customer.phone }}</dd>{% endif %}
+        {% if b.notes %}<dt>Notes</dt><dd>{{ b.notes }}</dd>{% endif %}
+      </dl>
+    </div>
+    <div class="card"><h2>Fare</h2><div id="fareBox"></div></div>
+    <button class="btn red block hide" id="cancelBtn">Cancel booking</button>
+  </div>
+</div>
+</div>

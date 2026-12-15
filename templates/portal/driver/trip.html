@@ -1,0 +1,16 @@
+{% extends "app.html" %}
+{% block title %}{{ b.code }}{% endblock %}
+{% block heading %}Booking Details{% endblock %}
+{% block sub %}<small>{{ b.code }}</small>{% endblock %}
+{% block content %}
+<div class="card"><div class="bk-h"><div><b style="font:600 17px var(--font-d)">Trip Status</b></div><span class="badge b-{{ b.status }}">{{ b.get_status_display }}</span></div></div>
+<div class="card"><div class="sec"><h2>Journey Information</h2></div>
+  <div class="rt lg"><div><svg class="i p"><use href="#i-pin"/></svg><span>Pickup<small>{{ b.pickup_address }}</small></span></div><div><span class="d"></span><span>Drop<small>{{ b.drop_address }}</small></span></div></div>
+  <div class="kv"><span>Distance</span><b>{{ b.distance_km|floatformat:"-1" }} km</b></div><div class="kv"><span>Fare</span><b>₹{{ b.shown_fare|floatformat:"-2" }}</b></div></div>
+<div class="card"><div class="sec"><h2>Trip Progress</h2></div>
+  <div class="tl">{% for s in steps %}<div class="{{ s.state }}" style="--i:{{ forloop.counter0 }}"><span class="nd">{% if s.state == "done" %}<svg class="i sm"><use href="#i-check"/></svg>{% endif %}</span><span><b>{{ s.label }}</b><small>{% if s.state == "done" %}Completed{% elif s.state == "cur" %}In progress{% else %}Waiting{% endif %}</small></span></div>{% endfor %}</div></div>
+<div class="card"><div class="sec"><h2>Customer Information</h2></div>
+  <div class="kv"><span>Name</span><b>{{ b.customer.display_name }}</b></div><div class="kv"><span>Passengers</span><b>{{ b.passengers }}</b></div>
+  <a class="btn ghost" href="tel:{{ b.customer.phone }}"><svg class="i sm"><use href="#i-phone"/></svg> Call {{ b.customer.phone }}</a></div>
+{% if b.status in "on_the_way,arrived,started,assigned" %}<a class="btn" href="{% url 'portal:driver_home' %}">Update Trip Status</a>{% endif %}
+{% endblock %}

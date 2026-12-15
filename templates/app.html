@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load static %}
+{% block bodyclass %}app{% endblock %}
+{% block body %}
+{% include "partials/_icons.html" %}
+{% with u=request.user url=request.resolver_match.url_name %}
+<div class="phone role-{{ u.role }}">
+  <aside class="side" aria-label="Sidebar">
+    <a class="side-brand" href="{% url 'portal:home' %}">{% include "partials/_logo_pin.html" %}<span><b>{{ SITE.company_name }}</b><small>{{ role_label }}</small></span></a>
+    <nav class="side-nav">
+    {% if u.role == "admin" %}
+      <a href="{% url 'portal:admin_home' %}" class="{% if url == 'admin_home' %}on{% endif %}"><svg class="i"><use href="#i-home"/></svg>Dashboard</a>
+      <a href="{% url 'portal:admin_bookings' %}" class="{% if url == 'admin_bookings' or url == 'admin_booking' or url == 'admin_booking_new' %}on{% endif %}"><svg class="i"><use href="#i-cal"/></svg>Bookings{% if queue_count %}<span class="bdg2">{{ queue_count }}</span>{% endif %}</a>
+      <a href="{% url 'portal:admin_trips' %}" class="{% if url == 'admin_trips' %}on{% endif %}"><svg class="i"><use href="#i-car"/></svg>Trips</a>
+      <a href="{% url 'portal:admin_live' %}" class="{% if url == 'admin_live' %}on{% endif %}"><svg class="i"><use href="#i-pin"/></svg>Live Location</a>
+      <em>Management</em>
+      <a href="{% url 'portal:admin_drivers' %}" class="{% if url == 'admin_drivers' or url == 'admin_driver_form' %}on{% endif %}"><svg class="i"><use href="#i-user"/></svg>Drivers</a>
+      <a href="{% url 'portal:admin_customers' %}" class="{% if url == 'admin_customers' %}on{% endif %}"><svg class="i"><use href="#i-users"/></svg>Customers</a>
+      <a href="{% url 'portal:admin_vehicles' %}" class="{% if url == 'admin_vehicles' or url == 'admin_vehicle_form' %}on{% endif %}"><svg class="i"><use href="#i-car"/></svg>Vehicles</a>
+      <a href="{% url 'portal:admin_applications' %}" class="{% if url == 'admin_applications' %}on{% endif %}"><svg class="i"><use href="#i-usercheck"/></svg>Driver applications</a>
+      <a href="{% url 'portal:admin_documents' %}" class="{% if url == 'admin_documents' or url == 'admin_document_review' %}on{% endif %}"><svg class="i"><use href="#i-filecheck"/></svg>Documents</a>
+      <a href="{% url 'portal:admin_blocked' %}" class="{% if url == 'admin_blocked' %}on{% endif %}"><svg class="i"><use href="#i-alert"/></svg>Blocked drivers</a>
+      <em>Business</em>
+      <a href="{% url 'portal:admin_config' %}" class="{% if url == 'admin_config' %}on{% endif %}"><svg class="i"><use href="#i-sliders"/></svg>Fare configuration</a>
+      <a href="{% url 'portal:admin_fees' %}" class="{% if url == 'admin_fees' %}on{% endif %}"><svg class="i"><use href="#i-wallet"/></svg>Platform fees</a>
+      <a href="{% url 'portal:admin_reports' %}" class="{% if url == 'admin_reports' %}on{% endif %}"><svg class="i"><use href="#i-chart"/></svg>Reports</a>
+      <a href="{% url 'portal:admin_messages' %}" class="{% if url == 'admin_messages' %}on{% endif %}"><svg class="i"><use href="#i-msg"/></svg>Messages</a>
+      <a href="{% url 'portal:admin_assignment_log' %}" class="{% if url == 'admin_assignment_log' %}on{% endif %}"><svg class="i"><use href="#i-history"/></svg>Assignment log</a>
+    {% elif u.role == "driver" %}
+      <a href="{% url 'portal:driver_home' %}" class="{% if url == 'driver_home' %}on{% endif %}"><svg class="i"><use href="#i-home"/></svg>Dashboard</a>
+      <a href="{% url 'portal:driver_trips' %}" class="{% if url == 'driver_trips' or url == 'driver_trip' %}on{% endif %}"><svg class="i"><use href="#i-cal"/></svg>Bookings</a>
+      <a href="{% url 'portal:driver_earnings' %}" class="{% if url == 'driver_earnings' %}on{% endif %}"><svg class="i"><use href="#i-wallet"/></svg>Earnings &amp; fees</a>
+      <a href="{% url 'portal:driver_documents' %}" class="{% if url == 'driver_documents' %}on{% endif %}"><svg class="i"><use href="#i-file"/></svg>Documents</a>
+    {% else %}
+      <a href="{% url 'portal:customer_home' %}" class="{% if url == 'customer_home' %}on{% endif %}"><svg class="i"><use href="#i-home"/></svg>Home</a>
+      <a href="{% url 'portal:customer_book' %}" class="{% if url == 'customer_book' %}on{% endif %}"><svg class="i"><use href="#i-car"/></svg>Book a taxi</a>
+      <a href="{% url 'portal:customer_bookings' %}" class="{% if url == 'customer_bookings' or url == 'customer_booking' %}on{% endif %}"><svg class="i"><use href="#i-cal"/></svg>My trips</a>
+    {% endif %}
+      <em>Account</em>
+      <a href="{% url 'portal:notifications' %}" class="{% if url == 'notifications' %}on{% endif %}"><svg class="i"><use href="#i-bell"/></svg>Notifications</a>
+      <a href="{% url 'portal:profile' %}" class="{% if url == 'profile' %}on{% endif %}"><svg class="i"><use href="#i-user"/></svg>Profile</a>
+      <a href="{% url 'accounts:logout' %}"><svg class="i"><use href="#i-out"/></svg>Sign out</a>
+    </nav>
+  </aside>
+  {% block header %}
+  <header class="m-top">
+    <a class="m-back" href="javascript:history.back()" aria-label="Back"><svg class="i"><use href="#i-back"/></svg></a>
+    <div class="m-ttl"><h1>{% block heading %}{% endblock %}</h1>{% block sub %}{% endblock %}</div>
+    {% include "partials/_head_right.html" %}
+  </header>
+  {% endblock %}
+  <main class="m-main" data-stagger>
+    {% for m in messages %}<div class="flash {{ m.tags }}">{{ m }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <nav class="m-nav" id="mnav" aria-label="Main">
+    <span class="ind"></span>
+    {% if u.role == "admin" %}
+      <a href="{% url 'portal:admin_home' %}" class="{% if url == 'admin_home' %}on{% endif %}"><svg class="i"><use href="#i-home"/></svg>Dashboard</a>
+      <a href="{% url 'portal:admin_bookings' %}" class="{% if url == 'admin_bookings' or url == 'admin_booking' or url == 'admin_booking_new' %}on{% endif %}"><svg class="i"><use href="#i-cal"/></svg>Bookings{% if queue_count %}<span class="bdg">{{ queue_count }}</span>{% endif %}</a>
+      <a href="{% url 'portal:admin_trips' %}" class="{% if url == 'admin_trips' %}on{% endif %}"><svg class="i"><use href="#i-car"/></svg>Trips</a>
+      <a href="{% url 'portal:admin_more' %}" class="{% if url != 'admin_home' and url != 'admin_bookings' and url != 'admin_booking' and url != 'admin_booking_new' and url != 'admin_trips' %}on{% endif %}"><svg class="i"><use href="#i-dots"/></svg>More</a>
+    {% elif u.role == "driver" %}
+      <a href="{% url 'portal:driver_home' %}" class="{% if url == 'driver_home' %}on{% endif %}"><svg class="i"><use href="#i-home"/></svg>Dashboard</a>
+      <a href="{% url 'portal:driver_trips' %}" class="{% if url == 'driver_trips' or url == 'driver_trip' %}on{% endif %}"><svg class="i"><use href="#i-cal"/></svg>Bookings</a>
+      <a href="{% url 'portal:driver_earnings' %}" class="{% if url == 'driver_earnings' %}on{% endif %}"><svg class="i"><use href="#i-wallet"/></svg>Earnings</a>
+      <a href="{% url 'portal:driver_documents' %}" class="{% if url == 'driver_documents' %}on{% endif %}"><svg class="i"><use href="#i-file"/></svg>Documents</a>
+    {% else %}
+      <a href="{% url 'portal:customer_home' %}" class="{% if url == 'customer_home' %}on{% endif %}"><svg class="i"><use href="#i-home"/></svg>Home</a>
+      <a href="{% url 'portal:customer_book' %}" class="{% if url == 'customer_book' %}on{% endif %}"><svg class="i"><use href="#i-car"/></svg>Book</a>
+      <a href="{% url 'portal:customer_bookings' %}" class="{% if url == 'customer_bookings' or url == 'customer_booking' %}on{% endif %}"><svg class="i"><use href="#i-cal"/></svg>My trips</a>
+      <a href="{% url 'portal:notifications' %}" class="{% if url == 'notifications' %}on{% endif %}"><svg class="i"><use href="#i-bell"/></svg>Alerts</a>
+      <a href="{% url 'portal:profile' %}" class="{% if url == 'profile' %}on{% endif %}"><svg class="i"><use href="#i-user"/></svg>Profile</a>
+    {% endif %}
+  </nav>
+</div>
+{% endwith %}
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{% if kind == "customer" %}Customer login{% else %}Admin login{% endif %}{% endblock %}
+{% block bodyclass %}auth{% endblock %}
+{% block body %}
+{% include "partials/_icons.html" %}
+{% include "registration/_hero_open.html" %}
+  <div class="auth-card">
+    <h1>{% if kind == "customer" %}Customer Login{% else %}Admin Login{% endif %}</h1>
+    <p class="sub">{% if kind == "customer" %}Sign in to book and track your taxi.{% else %}Sign in to access your management system.{% endif %}</p>
+    {% for m in messages %}<div class="flash {{ m.tags }}">{{ m }}</div>{% endfor %}
+    {% if form.non_field_errors %}<div class="flash error">{{ form.non_field_errors.0 }}</div>{% endif %}
+    <form method="post">{% csrf_token %}
+      <div class="field"><label class="f" for="id_username">{% if kind == "customer" %}Mobile number or e-mail{% else %}Email Address{% endif %}</label>
+        <div class="inwrap"><svg class="i"><use href="#i-mail"/></svg><input class="in" id="id_username" name="username" type="text" autocomplete="username" placeholder="{% if kind == 'customer' %}Enter your mobile number or e-mail{% else %}Enter your email address{% endif %}" value="{{ form.username.value|default:'' }}" required autofocus></div></div>
+      <div class="field"><label class="f" for="id_password">Password</label>
+        <div class="inwrap"><svg class="i"><use href="#i-lock"/></svg><input class="in" id="id_password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button type="button" class="eye" aria-label="Show password"><svg class="i"><use href="#i-eyeoff"/></svg></button></div></div>
+      <div class="rm"><label><input type="checkbox" name="remember" checked> Remember me</label><a class="link" href="{% url 'accounts:forgot' %}">Forgot password?</a></div>
+      <button class="btn lg block"><svg class="i"><use href="#i-login"/></svg> Sign In</button>
+    </form>
+    {% if kind == "customer" %}<p class="center muted small" style="margin:14px 0 0">New here? <a class="link" href="{% url 'accounts:register' %}">Create an account</a></p>{% endif %}
+    <div class="trust"><svg class="i sm"><use href="#i-shield"/></svg> Secure {% if kind == "customer" %}Customer{% else %}Admin{% endif %} Access</div>
+    {% if debug %}<p class="muted small center" style="margin:12px 0 0">Demo: <code>admin</code>/<code>admin123</code> · customer <code>9000000001</code>/<code>demo123</code> · <a class="link" href="{% url 'accounts:driver_login' %}">driver OTP login</a></p>{% endif %}
+  </div>
+</div>
+{% endblock %}

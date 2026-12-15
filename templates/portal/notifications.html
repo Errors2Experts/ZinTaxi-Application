@@ -1,0 +1,7 @@
+{% extends "app.html" %}
+{% block title %}Notifications{% endblock %}
+{% block heading %}Notifications{% endblock %}
+{% block content %}<div class="card flush">
+{% for n in items %}<div class="notif {% if not n.is_read %}unread{% endif %}"><div class="ico">{% if n.kind == "assignment" %}🎯{% elif n.kind == "status" %}🚕{% elif n.kind == "block" %}⛔{% elif n.kind == "document" %}📄{% elif n.kind == "expiry" %}⏰{% else %}🔔{% endif %}</div>
+<div class="grow"><b>{{ n.title }}</b><div class="muted">{{ n.message }}</div></div><div class="muted small">{{ n.created_at|timesince }} ago</div></div>
+{% empty %}<div class="empty"><div class="big">🔔</div>No notifications yet.</div>{% endfor %}</div>{% endblock %}

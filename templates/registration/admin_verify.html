@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Verify phone{% endblock %}
+{% block bodyclass %}auth{% endblock %}
+{% block body %}
+{% include "partials/_icons.html" %}
+{% include "registration/_hero_open.html" %}
+  <div class="auth-card">
+    <h1>Admin security check</h1>
+    <p class="sub">Another Admin session is active. Enter the 6-digit OTP sent to the Admin account to continue - the other session will be signed out.</p>
+    {% for m in messages %}<div class="flash {{ m.tags }}">{{ m }}</div>{% endfor %}
+    {% if demo_otp %}<div class="demo-otp">Demo mode (no WhatsApp provider set): your OTP is <b>{{ demo_otp }}</b></div>{% endif %}
+    <div class="ph-ro"><span>Sent to <b>{{ masked }}</b></span><a class="link" href="{% url 'accounts:login' %}">Cancel</a></div>
+    <form method="post" id="otpForm">{% csrf_token %}
+      <label class="f">Enter 6-digit OTP</label>
+      <div class="otp {% if error %}bad{% endif %}" data-target="code" data-autosubmit="1">{% for i in "123456" %}<input type="text" inputmode="numeric" maxlength="1" autocomplete="{% if forloop.first %}one-time-code{% else %}off{% endif %}" aria-label="Digit {{ forloop.counter }}">{% endfor %}</div>
+      <input type="hidden" name="code" id="code">
+      {% if error %}<div class="err">{{ error }}</div>{% endif %}
+      <div class="rm" style="margin:6px 0 16px"><span class="muted">Didn't receive the code?</span><span class="link" id="resend">Resend OTP (30s)</span></div>
+      <button class="btn lg block">Verify &amp; Continue</button>
+    </form>
+    <form method="post" action="{% url 'accounts:admin_resend' %}" id="resendForm">{% csrf_token %}</form>
+  </div>
+</div>
+{% endblock %}

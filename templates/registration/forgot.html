@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Forgot password{% endblock %}
+{% block bodyclass %}auth{% endblock %}
+{% block body %}
+{% include "partials/_icons.html" %}
+{% include "registration/_hero_open.html" %}
+  <div class="auth-card">
+    <h1>Forgot password?</h1>
+    <p class="sub">For security, passwords are reset by the system owner.</p>
+    <p style="font-size:14px;line-height:1.5">Ask the Admin who manages this system to set a new password for you from <b>Django admin &rsaquo; Users</b>, or run on the server:<br><code>python manage.py changepassword &lt;username&gt;</code></p>
+    <a class="btn lg block ghost" href="{% url 'accounts:login' %}" style="margin-top:12px">Back to Sign In</a>
+  </div>
+</div>
+{% endblock %}

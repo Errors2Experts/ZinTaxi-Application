@@ -1,0 +1,6 @@
+<footer class="s-foot" id="contact"><div class="wrap">
+  <div class="fcol"><a class="s-brand" href="/">{% include "partials/_logo_pin.html" %}<b>{{ SITE.company_name }}</b></a><p>Safe, on-time taxi rides across Dindigul and nearby cities. Book in seconds, track your driver live, pay by cash or UPI.</p></div>
+  <div class="fcol"><h4>Quick links</h4><a href="{% url 'portal:landing' %}#about">About us</a><a href="{% url 'portal:landing' %}#services">Services</a><a href="{% url 'portal:landing' %}#fleet">Our fleet</a><a href="{% url 'portal:driver_apply' %}">Become a driver</a></div>
+  <div class="fcol"><h4>Account</h4><a href="{% url 'accounts:register' %}">Customer sign up</a><a href="{% url 'accounts:login' %}?as=customer">Customer login</a><a href="{% url 'accounts:driver_login' %}">Driver login</a><a href="{% url 'accounts:login' %}?as=admin">Admin login</a></div>
+  <div class="fcol"><h4>Contact</h4><p>📞 {{ SITE.support_phone|default:"+91 93633 42646" }}<br>✉ errors2experts.official@gmail.com<br>📍 Dindigul, Tamil Nadu</p></div>
+</div><div class="s-copy">&copy; {% now "Y" %} {{ SITE.company_name }} · Built by Errors2Experts IT Training &amp; IT Services, Dindigul</div></footer>

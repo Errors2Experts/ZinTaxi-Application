@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Application received{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/site.css' %}">{% endblock %}
+{% block bodyclass %}apply{% endblock %}
+{% block body %}{% include "partials/_icons.html" %}{% include "partials/_site_nav.html" %}
+<section class="apply-hero"><div class="wrap"><span class="kicker">Thank you</span><h1>Application received</h1></div></section>
+<div class="wrap"><div class="apply-card done-card"><div class="check-anim"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+  <h2 style="justify-content:center">We're reviewing your documents</h2><p class="muted">The Admin will verify your licence, RC and vehicle details. You'll get a WhatsApp / e-mail when you are approved. After that, log in with your mobile number and OTP and go <b>Available</b> to receive rides.</p>
+  <div class="row" style="justify-content:center;margin-top:18px"><a class="s-btn" href="{% url 'accounts:driver_login' %}">Driver login</a><a class="s-btn ghost" href="{% url 'portal:landing' %}">Back to home</a></div></div></div>
+{% include "partials/_site_foot.html" %}{% endblock %}

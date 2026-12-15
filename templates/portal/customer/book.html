@@ -1,0 +1,58 @@
+{% extends "app.html" %}
+{% load static %}
+{% block title %}Book a taxi{% endblock %}
+{% block heading %}{% if admin_mode %}New booking (on behalf of customer){% else %}Book a taxi{% endif %}{% endblock %}
+{% block head %}{% include "partials/_leaflet_head.html" %}{% endblock %}
+{% block content %}
+<div class="rd-stage">
+  <div id="map"></div>
+  <div class="map-hud"><div class="hud"><span class="live-dot"></span><div><span id="nearTxt">Set your pickup</span><small id="nearSub">tap the map or search</small></div></div></div>
+
+  <div class="rd-sheet" id="sheet">
+    <div class="rd-grab"></div>
+    {% if admin_mode %}<div class="field"><label>Customer</label><select id="customerId" class="input select">{% for c in customers %}<option value="{{ c.id }}">{{ c.display_name }} &middot; {{ c.phone }}</option>{% endfor %}</select></div>{% endif %}
+
+    <div class="rd-route">
+      <div class="rd-line"><i class="g"></i><b></b><i class="r"></i></div>
+      <div class="rd-inputs">
+        <div class="pos"><input id="pickupInput" class="rd-in" placeholder="Pickup location" autocomplete="off"><div id="pickupSugg" class="sugg hide"></div></div>
+        <div class="pos"><input id="dropInput" class="rd-in" placeholder="Where to?" autocomplete="off"><div id="dropSugg" class="sugg hide"></div></div>
+      </div>
+    </div>
+    <div class="rd-chips">
+      <button type="button" class="chip" id="locBtn">🎯 My location</button>
+      <button type="button" class="chip" id="modeP">📍 Pickup on map</button>
+      <button type="button" class="chip" id="modeD">🏁 Drop on map</button>
+    </div>
+
+    <div id="rides" class="rd-rides hide">
+      <div class="rd-title"><h3>Choose your ride</h3><span class="badge info" id="distBadge"></span></div>
+      {% for v, l in trip_types %}
+      <input type="radio" name="tt" id="tt_{{ v }}" value="{{ v }}" {% if forloop.first %}checked{% endif %} hidden>
+      <label class="rd-opt" for="tt_{{ v }}" style="--i:{{ forloop.counter0 }}">
+        <span class="rd-road"><span class="rd-mini"></span></span>
+        <span class="rd-meta"><b>{{ l }} car</b>
+          <small>{% if v == "local" %}Within city limits{% elif v == "one_way" %}One-way, no return{% elif v == "round_trip" %}Return to pickup included{% else %}{{ l }}{% endif %} · 4 seats</small>
+          <small class="rd-eta" data-eta>Taxi arriving soon</small></span>
+        <span class="rd-price" data-price="{{ v }}">--</span>
+      </label>
+      {% endfor %}
+      <button type="button" class="rd-more" id="fareToggle">Fare details ▾</button>
+      <div id="fareCard" class="rd-fare hide"><div id="fareRows"></div><p class="muted small" id="cityNote"></p>
+        <p class="muted small">Estimate only - the final fare is confirmed when the trip completes (waiting time and approved charges may be added).</p></div>
+      <details class="rd-extra"><summary>Passengers, time &amp; notes</summary>
+        <div class="row"><div class="field grow"><label>Passengers</label><input id="pax" type="number" min="1" max="8" value="1" class="input"></div>
+          <div class="field grow"><label>Pickup time</label><input id="when" type="datetime-local" class="input"></div></div>
+        <div class="field"><label>Notes for the driver (optional)</label><input id="notes" class="input" maxlength="300"></div>
+      </details>
+    </div>
+    <div class="rd-cta"><button class="btn lg block" id="bookBtn" disabled>🚖 Book now</button>
+      <p class="center muted small" id="bookHint">Choose pickup and drop to see fares.</p></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+{% include "partials/_leaflet_js.html" %}
+<script>window.ZT_PAGE = {admin: {{ admin_mode|yesno:"true,false" }}};</script>
+<script src="{% static 'js/book.js' %}"></script>
+{% endblock %}
